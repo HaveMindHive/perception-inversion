@@ -1,6 +1,10 @@
 # A certified uniform drift for the SU(2) Migdal-Kadanoff recursion: an invariant cone, entry into the Dobrushin region, and the U(1) contrast
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23816440.svg)](https://doi.org/10.5281/zenodo.23816440)
+
 Paper: `paper.md` / `paper.pdf`. Author: Turaq Rayn-McLean. License: CC BY 4.0 (`LICENSE`).
+
+Cite as: Turaq Rayn-McLean, *A certified uniform drift for the SU(2) Migdal-Kadanoff recursion*, preprint v1.0 (2026), doi:10.5281/zenodo.23816440.
 
 ## What is proven
 

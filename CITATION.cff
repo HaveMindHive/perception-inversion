@@ -16,5 +16,5 @@ keywords:
   - interval arithmetic
   - Dobrushin uniqueness
   - strong coupling
-# repository-code: add the public repository URL when it exists
-# doi: add the DOI after Zenodo assigns it
+repository-code: "https://github.com/HaveMindHive/su2-mk-curvature-drift"
+doi: "10.5281/zenodo.23816440"
