@@ -5,14 +5,18 @@ Run: python3 exit_condition.py        (seconds; mpmath interval arithmetic, all 
     The pd exit bound sup|W - 1| <= K_T'(0) - 1 needs K_T'(0) - 1 < 1/18, i.e. T' >= T_D := root of K_T(0) - 1 = 1/18.
     Certified here: T_D in [5.70461982, 5.70461983], so T' = 5.7046198 lies just BELOW T_D and that bound misses by
     about 2e-8 (18 (K_T'(0) - 1) = 1 + 2.1e-8). The chain therefore uses the ratio form of the exit lemma:
- 2. Ratio-form exit. For W in D_T (W nonincreasing in theta, W/K_T nondecreasing) max W = W(0), min W = W(pi) and
-    W(pi)/W(0) >= K_T(pi)/K_T(0) =: rho(T). The single-link conditional density of the plaquette model changes by a
-    factor in [rho, 1/rho] when one of the 18 partner links changes, so each Dobrushin influence coefficient is at most
-    (1 - rho)/(1 + rho); Dobrushin's condition holds if 18 (1 - rho)/(1 + rho) < 1, i.e. rho > 17/19.
+ 2. Ratio-form exit. For W in D_T (W nonincreasing in theta, W/K_T nondecreasing) and K_T nonincreasing,
+    inf W / sup W >= K_T(pi)/K_T(0) =: rho(T). The single-link conditional density of the plaquette model changes by a
+    factor in [rho, 1/rho] when one of the 18 partner links changes, so each Dobrushin influence coefficient (total
+    variation distance, ||mu - nu|| = sup_A |mu(A) - nu(A)|) is at most (1 - rho)/(1 + rho); Dobrushin's condition
+    (sup over links of the row sum < 1) holds if 18 (1 - rho)/(1 + rho) < 1, i.e. rho > 17/19.
     Certified here: rho(T') > 17/19 with 18 (1 - rho)/(1 + rho) <= 0.99811.
  3. Ladder bookkeeping: sigma*, t*, rungs, per-step drift >= 0.02448, step bound N(beta) from the Wilson start.
+ 4. The closed-form step bound of Corollary 2 uses 0.29529 <= 1/t* (rounded down, so it can only overcount); checked
+    against the exact count on the grid beta = k/10^5 in (0, 3.67] in exact rational arithmetic.
 """
 import math
+from fractions import Fraction
 
 from mpmath import iv, mp
 
@@ -79,4 +83,18 @@ if __name__ == "__main__":
           f"[{mp.nstr(LO(rungs[-1]), 6)}, {mp.nstr(HI(rungs[0]), 6)}], t0 in [{mp.nstr(LO(t0['3.67']), 6)}, {mp.nstr(HI(t0['2.2']), 6)}];"
           f" per-step drift in 1/t >= {mp.nstr(LO(drift), 6)}; MK steps until the iterate lies in D_T': at most "
           f"{steps['2.2']} (beta_W = 2.2), {steps['3.67']} (beta_W = 3.67)")
+
+    # 4. Corollary 2 closed form vs the exact count (1/t* = 1/T' + 3/25 exactly, T' = 5.7046198)
+    inv_tstar = Fraction(10 ** 7, 57046198) + Fraction(3, 25)
+    q = iv.mpf(inv_tstar.numerator) / inv_tstar.denominator
+    assert q.a <= (1 / tstar).b and (1 / tstar).a <= q.b      # same number as the interval t* above
+    c, d = Fraction(29529, 10 ** 5), Fraction(2449, 10 ** 5)
+    assert c <= inv_tstar
+    N = lambda b, c: max(0, math.ceil((b / 2 + Fraction(1, 6) - c) / d)) + 1
+    under = sum(N(Fraction(k, 10 ** 5), c) < N(Fraction(k, 10 ** 5), inv_tstar) for k in range(1, 367001))
+    under_old = sum(N(Fraction(k, 10 ** 5), Fraction(2953, 10 ** 4)) < N(Fraction(k, 10 ** 5), inv_tstar)
+                    for k in range(1, 367001))
+    assert under == 0 and under_old > 0
+    print(f"4. 1/t* = {mp.nstr(LO(q), 12)} >= 0.29529; on beta = k/10^5 in"
+          f" (0, 3.67] the closed form with 0.29529 undercounts at 0 points (with 0.2953: {under_old} points)")
     print("all asserts pass")

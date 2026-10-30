@@ -13,10 +13,12 @@ and Mueller-Schiemann (CMP 97 (1985) 605; CMP 110 (1987) 261; LMP 15 (1988) 289,
   and for which W / K_t is nondecreasing in theta (K_t = SU(2) heat kernel). For every t0 >= 0.499584 and every
   W in D_t0, the MK iterates satisfy W_j in D_tj with 1/t_(j+1) <= 1/t_j - 0.02449 until t_j reaches
   t* = 3.3864, and after that they lie in D_T' with T' = 5.7046198, where Dobrushin's uniqueness condition for the
-  single-plaquette link specification holds: 18 (max W - min W)/(max W + min W) <= 0.99811 < 1.
+  single-plaquette link specification holds: 18 (sup W - inf W)/(sup W + inf W) <= 0.99811 < 1.
 - **Corollary 2 (Wilson starts).** For every beta_W in (0, 3.67] the MK iterates of the Wilson weight
-  exp(beta_W cos theta) satisfy that condition after at most max(0, ceil((beta_W/2 + 1/6 - 0.29530)/0.02449)) + 1
+  exp(beta_W cos theta) satisfy that condition after at most max(0, ceil((beta_W/2 + 1/6 - 0.29529)/0.02449)) + 1
   steps (41 at beta_W = 2.2, 71 at beta_W = 3.67). The range is limited by 1/t <= 2.0017 and t >= 0.48828125.
+  The constant 0.29529 is 1/t* = 0.2952965... rounded down, so the closed form can only overcount (checked against
+  the exact count on a 10^-5 grid by `exit_condition.py`).
 - The drift 0.0244 is what the 63-coupling ladder gives; 0.12 would need the decimation lemma on the continuum of
   couplings, which is not certified.
 - The drift comes from the curvature factor theta / sin theta of SU(2) (the Weyl Jacobian). For U(1) this factor is
@@ -39,7 +41,8 @@ Every link is PROVEN on paper or CERTIFIED by rigorous interval arithmetic (tabl
   rate estimate is already a uniform per-step bound on a comparable class, the novelty is the certified constants,
   the cone and the exit.
 - No Dobrushin threshold for the Wilson coupling itself is used; the exit is Dobrushin's TV condition (Georgii,
-  Gibbs Measures, Thm 8.7) applied to the MK output.
+  Gibbs Measures, Thm 8.7) applied to the MK output, with the total-variation distance sup_A |mu(A) - nu(A)|. It is a property
+  of the MK iterate as a single-plaquette weight on Z^4, not a uniqueness statement about the hierarchical model's measure.
 - Lemma Y* (the transfer lemma refuted in the paper) is our own candidate lemma, not a step of Tomboulis's argument.
   The U(1) no-go for group-blind comparison inequalities is Ito and Seiler's argument.
 
@@ -52,12 +55,14 @@ Every link is PROVEN on paper or CERTIFIED by rigorous interval arithmetic (tabl
 | `code/quadrant_lemma_middle.py` | certificate C2: quadrant lemma S1 on the 63 ladder rungs, middle theta range |
 | `code/quadrant_lemma_endpoints.py` | certificates C3 (theta -> 0, all rungs) and C4 (theta -> pi, rungs k <= 37) |
 | `code/quadrant_lemma_high_end.py` | certificate C5 (theta -> pi, rungs k = 38..48) |
+| `code/mk_trajectories.py` | individual MK trajectories in interval arithmetic: SU(2) Wilson beta_W = 2.5 enters (Dob) after 9 steps; U(1) Wilson beta = 2, c_1 over 13 steps; U(1) float runs (paper Remark (a), Section 6) |
+| `code/twist_counterexample.py` | counterexample to Lemma Y* on the periodic 2^4 box in exact rational arithmetic (paper Section 7) |
 | `code/logs/*.jsonl` | certificate logs of the full production runs of C2 to C5 (one record per rung or per theta-block) |
 | `code/verify.sh` | re-check everything from the logs plus from-scratch spot recomputations |
 
 ## Requirements
 
-Python 3 (tested with 3.13.5), python-flint 0.9.0 (Arb), mpmath 1.3.0, NumPy 2.2.6. `pip install python-flint==0.9.0 mpmath numpy`.
+Python 3 (tested with 3.13.5), python-flint 0.9.0 (Arb), mpmath 1.3.0, NumPy 2.2.6, SciPy 1.16.3 (only for the float runs in `mk_trajectories.py`). `pip install python-flint==0.9.0 mpmath numpy scipy`.
 
 ## How to verify
 
@@ -69,7 +74,7 @@ sh verify.sh
 `verify.sh` sets `CERT_CACHE` to a fresh empty directory, so no cached table or per-rung result is read back; every
 spot check is a real recomputation. Steps:
 
-1. `python3 exit_condition.py`: exit lemma and ladder numbers.
+1. `python3 exit_condition.py`: exit lemma, ladder numbers, and the Corollary 2 closed form against the exact count.
 2. `python3 bond_move_certificate.py`: certificate C1 in full, its kill checks, and (numerics only, not part of the
    proof) float checks of S1 and of the score lemma.
 3. `python3 quadrant_lemma_middle.py verify 6`: C2 log coverage on all 63 rungs (theta_L <= 0.0727,
@@ -78,6 +83,8 @@ spot check is a real recomputation. Steps:
    2 random low ends and 1 random high end re-certified from scratch.
 5. `python3 quadrant_lemma_high_end.py verify` and `python3 quadrant_lemma_high_end.py spot 48`: C5 log check, and
    rung 48 (the smallest a, the hardest rung) recomputed from scratch and compared with the log.
+6. `python3 mk_trajectories.py`: the individual SU(2) and U(1) trajectories quoted in Remark (a) and Section 6.
+7. `python3 twist_counterexample.py`: the Lemma Y* counterexample, gap R(W1) - R(W2) >= 5.9996e-76.
 
 Optional kill checks (independent 30-digit reference values, false strengthened targets that must be rejected,
 overlaps): `python3 quadrant_lemma_middle.py kill`, `python3 quadrant_lemma_endpoints.py kill`,
@@ -105,6 +112,15 @@ a fresh empty `CERT_CACHE`. Every step passed (exit code 0). Wall-clock times un
 | `quadrant_lemma_middle.py kill` | K3 tables vs mpmath (12 points); identities; K1 8 node enclosures contain 30-digit quadrature; K2 false margin 0.01 rejected (23,532 cells), 0.003 passes | 1848 s |
 | `quadrant_lemma_endpoints.py kill` | K1 node and box enclosures contain 30-digit values (both ends, both extreme rungs); K2 false targets rejected (low c = 0.03: 24 cells; high c = 1.3: 45/45 nodes); K3 overlaps on rungs 48, 0, -14 | 811 s |
 | `quadrant_lemma_high_end.py kill` | K1a-K1d containment (B to 12.8-14.7 digits, F0, jets, h_ee, b_ee, node values); K2 c = 1.3 rejected on 42,388/42,388 cells, c = 0.5 fails on 112; K3 overlaps; K4 0 of 39,220 violations | 865 s |
+
+Added after the final referee pass (10-30-2026, 11:12 CDT, same setup, `nice -n 10`, fresh `CERT_CACHE`); the other
+steps above are unchanged and were not re-run:
+
+| command | result | time |
+|---|---|---|
+| `exit_condition.py` | as above, plus: 1/t* = 0.295296520199 >= 0.29529; on beta_W = k/10^5 in (0, 3.67] the Corollary 2 closed form undercounts at 0 points (with 0.2953 it would at 70) | 3.4 s |
+| `mk_trajectories.py` | SU(2) Wilson beta_W = 2.5: 18 sup abs(W - 1) < 1 after 9 MK steps (interval arithmetic, 120 digits); U(1) Wilson beta = 2: c_1 = 0.69777466, 0.76503961, 0.76781685, ..., [0.76799535, 0.76799535] after 13 steps; float: beta = 1.0 enters (Dob) after 1397 steps, beta = 1.2 and 2.0 not after 3000 | 7.4 s |
+| `twist_counterexample.py` | enclosure contains the exact 2 x 2 torus values; 2^4 box: 4 odd cycles of size 4, all flat sheets; R(W1) - R(W2) >= 5.9996e-76 | 0.2 s |
 
 Not re-run here (hours): the full production runs of C2, C3/C4 and C5. Their coverage is checked from the logs and
 sampled from scratch as above.
