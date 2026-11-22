@@ -1,0 +1,11 @@
+# L=3 nconf=5; columns = ensemble min (mean) of lowest eigenvalue, SZZ normalization
+# selfcheck rel.err: HessS 5.4e-07  HessLogDet 1.3e-05  A-tensor 8.5e-08  O'Neill-sum 5.2e-16
+beta=0.10 P=0.028 fracBFP>0=1.00  full=+0.577(+0.588)  Hnaive=+0.586(+0.595)  B=+1.222(+1.228)  BFP=+1.217(+1.224)  ricB=+1.557(+1.558)  oneill_min=+0.811(+0.812)  vert_max=+0.255(+0.256)  fp_min=-0.040(-0.036)  mev=+2.619(+2.754)  [10s]
+# selfcheck rel.err: HessS 3.1e-08  HessLogDet 2.5e-05  A-tensor 8.3e-08  O'Neill-sum 9.0e-16
+beta=0.30 P=0.037 fracBFP>0=1.00  full=-0.333(-0.245)  Hnaive=-0.316(-0.226)  B=+0.322(+0.407)  BFP=+0.314(+0.402)  ricB=+1.556(+1.557)  oneill_min=+0.810(+0.811)  vert_max=+0.255(+0.256)  fp_min=-0.036(-0.034)  mev=+2.687(+2.761)  [20s]
+# selfcheck rel.err: HessS 6.4e-09  HessLogDet 5.7e-06  A-tensor 7.7e-08  O'Neill-sum 3.7e-16
+beta=0.40 P=0.098 fracBFP>0=1.00  full=-0.667(-0.565)  Hnaive=-0.624(-0.530)  B=+0.008(+0.101)  BFP=+0.004(+0.098)  ricB=+1.557(+1.558)  oneill_min=+0.811(+0.812)  vert_max=+0.255(+0.256)  fp_min=-0.037(-0.035)  mev=+2.769(+2.805)  [29s]
+# selfcheck rel.err: HessS 5.0e-08  HessLogDet 1.6e-05  A-tensor 1.0e-07  O'Neill-sum 8.5e-16
+beta=0.50 P=0.081 fracBFP>0=0.00  full=-1.015(-0.927)  Hnaive=-0.999(-0.892)  B=-0.364(-0.261)  BFP=-0.370(-0.265)  ricB=+1.557(+1.558)  oneill_min=+0.810(+0.811)  vert_max=+0.256(+0.256)  fp_min=-0.037(-0.036)  mev=+2.699(+2.777)  [39s]
+# selfcheck rel.err: HessS 2.5e-08  HessLogDet 7.4e-06  A-tensor 7.6e-08  O'Neill-sum 5.5e-16
+beta=2.00 P=0.373 fracBFP>0=0.00  full=-5.132(-4.786)  Hnaive=-4.835(-4.450)  B=-4.205(-3.816)  BFP=-4.207(-3.819)  ricB=+1.559(+1.560)  oneill_min=+0.813(+0.815)  vert_max=+0.256(+0.256)  fp_min=-0.041(-0.040)  mev=+2.305(+2.427)  [48s]

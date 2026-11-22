@@ -1,0 +1,60 @@
+# L=2 nconf=20; columns = ensemble min (mean) of lowest eigenvalue, SZZ normalization
+# selfcheck rel.err: HessS 5.0e-08  HessLogDet 4.1e-06  A-tensor 9.5e-08  O'Neill-sum 2.3e-16
+beta=0.05 P=-0.059 fracBFP>0=1.00  full=+0.775(+0.798)  Hnaive=+0.777(+0.802)  B=+1.222(+1.264)  BFP=+1.349(+1.383)  ricB=+1.315(+1.321)  oneill_min=+0.589(+0.599)  vert_max=+0.283(+0.289)  fp_min=-0.184(-0.161)  mev=+2.591(+2.860)  [4s]
+# selfcheck rel.err: HessS 1.3e-07  HessLogDet 7.3e-06  A-tensor 1.1e-07  O'Neill-sum 1.9e-16
+beta=0.10 P=-0.019 fracBFP>0=1.00  full=+0.556(+0.598)  Hnaive=+0.559(+0.606)  B=+1.100(+1.141)  BFP=+1.151(+1.206)  ricB=+1.317(+1.321)  oneill_min=+0.587(+0.597)  vert_max=+0.280(+0.288)  fp_min=-0.170(-0.152)  mev=+2.691(+2.966)  [7s]
+# selfcheck rel.err: HessS 2.8e-08  HessLogDet 3.5e-07  A-tensor 4.3e-08  O'Neill-sum 6.0e-16
+beta=0.15 P=0.035 fracBFP>0=1.00  full=+0.348(+0.404)  Hnaive=+0.362(+0.417)  B=+0.942(+0.985)  BFP=+0.962(+1.024)  ricB=+1.314(+1.319)  oneill_min=+0.587(+0.595)  vert_max=+0.283(+0.288)  fp_min=-0.173(-0.155)  mev=+2.595(+2.974)  [9s]
+# selfcheck rel.err: HessS 6.2e-09  HessLogDet 3.2e-07  A-tensor 5.9e-08  O'Neill-sum 8.0e-16
+beta=0.20 P=-0.002 fracBFP>0=1.00  full=+0.131(+0.206)  Hnaive=+0.149(+0.219)  B=+0.727(+0.801)  BFP=+0.757(+0.828)  ricB=+1.314(+1.320)  oneill_min=+0.585(+0.594)  vert_max=+0.279(+0.287)  fp_min=-0.170(-0.146)  mev=+2.339(+2.936)  [11s]
+# selfcheck rel.err: HessS 1.3e-08  HessLogDet 1.4e-05  A-tensor 7.9e-08  O'Neill-sum 4.3e-16
+beta=0.25 P=0.039 fracBFP>0=1.00  full=-0.071(+0.035)  Hnaive=-0.056(+0.054)  B=+0.552(+0.643)  BFP=+0.562(+0.663)  ricB=+1.311(+1.320)  oneill_min=+0.582(+0.595)  vert_max=+0.283(+0.288)  fp_min=-0.167(-0.153)  mev=+2.602(+2.901)  [14s]
+# selfcheck rel.err: HessS 2.9e-08  HessLogDet 1.0e-06  A-tensor 8.6e-08  O'Neill-sum 1.2e-16
+beta=0.30 P=0.105 fracBFP>0=1.00  full=-0.289(-0.139)  Hnaive=-0.274(-0.118)  B=+0.344(+0.486)  BFP=+0.344(+0.501)  ricB=+1.314(+1.320)  oneill_min=+0.585(+0.598)  vert_max=+0.280(+0.288)  fp_min=-0.191(-0.162)  mev=+2.647(+2.945)  [16s]
+# selfcheck rel.err: HessS 2.0e-08  HessLogDet 3.5e-07  A-tensor 7.7e-08  O'Neill-sum 1.1e-16
+beta=0.35 P=0.088 fracBFP>0=1.00  full=-0.473(-0.322)  Hnaive=-0.448(-0.294)  B=+0.166(+0.315)  BFP=+0.173(+0.326)  ricB=+1.318(+1.321)  oneill_min=+0.590(+0.598)  vert_max=+0.284(+0.289)  fp_min=-0.166(-0.144)  mev=+2.569(+2.899)  [18s]
+# selfcheck rel.err: HessS 2.0e-08  HessLogDet 2.0e-06  A-tensor 9.6e-08  O'Neill-sum 0.0e+00
+beta=0.40 P=0.098 fracBFP>0=1.00  full=-0.622(-0.525)  Hnaive=-0.592(-0.496)  B=-0.012(+0.113)  BFP=+0.024(+0.123)  ricB=+1.313(+1.320)  oneill_min=+0.588(+0.595)  vert_max=+0.283(+0.287)  fp_min=-0.172(-0.151)  mev=+2.577(+2.888)  [20s]
+# selfcheck rel.err: HessS 3.0e-09  HessLogDet 1.3e-07  A-tensor 7.2e-08  O'Neill-sum 2.4e-16
+beta=0.45 P=0.108 fracBFP>0=0.45  full=-0.877(-0.665)  Hnaive=-0.842(-0.629)  B=-0.213(-0.026)  BFP=-0.207(-0.012)  ricB=+1.314(+1.319)  oneill_min=+0.588(+0.596)  vert_max=+0.281(+0.287)  fp_min=-0.177(-0.155)  mev=+2.579(+2.926)  [22s]
+# selfcheck rel.err: HessS 2.2e-08  HessLogDet 1.0e-06  A-tensor 8.3e-08  O'Neill-sum 6.4e-16
+beta=0.50 P=0.107 fracBFP>0=0.05  full=-0.996(-0.823)  Hnaive=-0.952(-0.783)  B=-0.397(-0.174)  BFP=-0.368(-0.166)  ricB=+1.314(+1.320)  oneill_min=+0.586(+0.596)  vert_max=+0.280(+0.287)  fp_min=-0.188(-0.152)  mev=+2.685(+2.962)  [24s]
+# selfcheck rel.err: HessS 4.6e-08  HessLogDet 1.4e-07  A-tensor 1.0e-07  O'Neill-sum 2.1e-16
+beta=0.60 P=0.172 fracBFP>0=0.00  full=-1.651(-1.204)  Hnaive=-1.517(-1.153)  B=-0.832(-0.530)  BFP=-0.849(-0.526)  ricB=+1.313(+1.321)  oneill_min=+0.589(+0.599)  vert_max=+0.283(+0.289)  fp_min=-0.179(-0.154)  mev=+2.511(+2.907)  [26s]
+# selfcheck rel.err: HessS 3.3e-08  HessLogDet 7.7e-06  A-tensor 5.4e-08  O'Neill-sum 0.0e+00
+beta=0.70 P=0.126 fracBFP>0=0.00  full=-1.657(-1.479)  Hnaive=-1.589(-1.413)  B=-1.003(-0.804)  BFP=-0.993(-0.795)  ricB=+1.315(+1.319)  oneill_min=+0.588(+0.595)  vert_max=+0.283(+0.288)  fp_min=-0.191(-0.153)  mev=+2.428(+2.876)  [28s]
+# selfcheck rel.err: HessS 1.9e-08  HessLogDet 5.5e-09  A-tensor 6.5e-08  O'Neill-sum 0.0e+00
+beta=1.00 P=0.266 fracBFP>0=0.00  full=-2.636(-2.191)  Hnaive=-2.565(-2.082)  B=-1.978(-1.468)  BFP=-1.965(-1.459)  ricB=+1.315(+1.319)  oneill_min=+0.578(+0.595)  vert_max=+0.281(+0.287)  fp_min=-0.183(-0.153)  mev=+2.356(+2.855)  [30s]
+# selfcheck rel.err: HessS 2.4e-08  HessLogDet 1.1e-06  A-tensor 7.2e-08  O'Neill-sum 4.0e-16
+beta=1.50 P=0.360 fracBFP>0=0.00  full=-4.295(-3.243)  Hnaive=-4.189(-2.974)  B=-3.598(-2.366)  BFP=-3.587(-2.353)  ricB=+1.313(+1.319)  oneill_min=+0.583(+0.598)  vert_max=+0.284(+0.291)  fp_min=-0.195(-0.162)  mev=+2.164(+2.710)  [32s]
+# selfcheck rel.err: HessS 2.4e-08  HessLogDet 5.2e-07  A-tensor 7.6e-08  O'Neill-sum 4.3e-16
+beta=2.00 P=0.524 fracBFP>0=0.00  full=-4.981(-3.756)  Hnaive=-4.280(-2.973)  B=-3.623(-2.372)  BFP=-3.619(-2.348)  ricB=+1.312(+1.319)  oneill_min=+0.591(+0.601)  vert_max=+0.283(+0.295)  fp_min=-0.210(-0.181)  mev=+1.486(+2.166)  [34s]
+# selfcheck rel.err: HessS 2.2e-08  HessLogDet 7.3e-09  A-tensor 7.8e-08  O'Neill-sum 3.9e-16
+beta=3.00 P=0.692 fracBFP>0=0.00  full=-4.904(-4.012)  Hnaive=-3.357(-2.279)  B=-2.719(-1.669)  BFP=-2.688(-1.628)  ricB=+1.302(+1.314)  oneill_min=+0.587(+0.608)  vert_max=+0.292(+0.304)  fp_min=-0.284(-0.227)  mev=+0.942(+1.398)  [36s]
+# selfcheck rel.err: HessS 1.9e-08  HessLogDet 8.6e-09  A-tensor 1.4e-07  O'Neill-sum 0.0e+00
+beta=4.00 P=0.808 fracBFP>0=0.00  full=-5.424(-4.256)  Hnaive=-2.936(-2.109)  B=-2.477(-1.496)  BFP=-2.362(-1.445)  ricB=+1.297(+1.321)  oneill_min=+0.586(+0.614)  vert_max=+0.297(+0.305)  fp_min=-0.311(-0.259)  mev=+0.747(+1.041)  [38s]
+# selfcheck rel.err: HessS 2.4e-08  HessLogDet 2.1e-07  A-tensor 2.5e-07  O'Neill-sum 4.5e-16
+beta=8.00 P=0.892 fracBFP>0=0.00  full=-7.026(-5.542)  Hnaive=-3.183(-2.125)  B=-2.719(-1.406)  BFP=-2.602(-1.370)  ricB=+1.263(+1.343)  oneill_min=+0.581(+0.637)  vert_max=+0.290(+0.309)  fp_min=-0.486(-0.403)  mev=+0.399(+0.530)  [40s]
+# selfcheck rel.err: HessS 2.2e-08  HessLogDet 3.1e-07  A-tensor 7.1e-07  O'Neill-sum 3.4e-16
+beta=16.00 P=0.954 fracBFP>0=0.00  full=-8.774(-7.727)  Hnaive=-3.191(-2.158)  B=-2.495(-1.455)  BFP=-2.436(-1.379)  ricB=+1.245(+1.348)  oneill_min=+0.562(+0.642)  vert_max=+0.297(+0.309)  fp_min=-0.821(-0.651)  mev=+0.184(+0.267)  [42s]
+# U(1) control (Ric=0, A=0, orbit volume const): quotient BE min eig = beta Hess S on co-closed dirs
+U1 beta=0.05 min=-0.416 mean=-0.381
+U1 beta=0.10 min=-0.817 mean=-0.756
+U1 beta=0.15 min=-1.352 mean=-1.120
+U1 beta=0.20 min=-1.701 mean=-1.472
+U1 beta=0.25 min=-2.216 mean=-1.848
+U1 beta=0.30 min=-2.530 mean=-2.178
+U1 beta=0.35 min=-3.250 mean=-2.329
+U1 beta=0.40 min=-2.946 mean=-2.516
+U1 beta=0.45 min=-3.279 mean=-2.837
+U1 beta=0.50 min=-3.605 mean=-3.184
+U1 beta=0.60 min=-4.429 mean=-3.553
+U1 beta=0.70 min=-4.652 mean=-3.489
+U1 beta=1.00 min=-6.608 mean=-2.512
+U1 beta=1.50 min=-0.000 mean=-0.000
+U1 beta=2.00 min=-0.000 mean=-0.000
+U1 beta=3.00 min=-0.000 mean=-0.000
+U1 beta=4.00 min=-0.000 mean=-0.000
+U1 beta=8.00 min=-0.000 mean=-0.000
+U1 beta=16.00 min=-0.000 mean=-0.000
+python3 -W ignore trackCV_orbit-curvature_v1.0_11-21-2026.py 2 20  >  2>&1  44.08s user 0.21s system 99% cpu 44.294 total

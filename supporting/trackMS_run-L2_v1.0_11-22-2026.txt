@@ -1,0 +1,15 @@
+# kappa_MS = ln2/0.198 = 3.50   one-loop kappa = 3pi^2/11 = 2.69   allowed 2x = 5.38
+# beta=1.0: doublings to threshold k*=2.8, n*=2^k*=7, sum_k beta_eff(k)=2.4  (Holley-Stroock budget 192*sum = e^462; allowed e^5.4)
+# beta=1.5: doublings to threshold k*=5.3, n*=2^k*=39, sum_k beta_eff(k)=6.0  (Holley-Stroock budget 192*sum = e^1158; allowed e^8.1)
+# beta=2.0: doublings to threshold k*=7.8, n*=2^k*=227, sum_k beta_eff(k)=10.5  (Holley-Stroock budget 192*sum = e^2008; allowed e^10.8)
+# beta=2.3: doublings to threshold k*=9.3, n*=2^k*=650, sum_k beta_eff(k)=14.1  (Holley-Stroock budget 192*sum = e^2705; allowed e^12.4)
+# beta=2.5: doublings to threshold k*=10.4, n*=2^k*=1308, sum_k beta_eff(k)=16.6  (Holley-Stroock budget 192*sum = e^3189; allowed e^13.5)
+# beta=3.0: doublings to threshold k*=12.9, n*=2^k*=7532, sum_k beta_eff(k)=23.6  (Holley-Stroock budget 192*sum = e^4523; allowed e^16.2)
+# L=2 nconf=10; min (mean) over configs of lowest eigenvalue, SZZ units; neff/ffrac of the BFP killer vector
+beta=0.30 P=0.101 dimH=144 dimFine=132  BFP=+0.392(+0.484)  fine=+0.390(+0.480)  fine_noQ=-0.481  ricfine=+1.186  fracfine>0=1.00  neff=13.5(max 26.0)  ffrac=0.98(min 0.93)  [1s]
+beta=0.50 P=0.182 dimH=144 dimFine=132  BFP=-0.367(-0.139)  fine=-0.190(-0.083)  fine_noQ=-1.051  ricfine=+1.198  fracfine>0=0.20  neff=13.3(max 21.0)  ffrac=0.90(min 0.64)  [2s]
+beta=0.70 P=0.215 dimH=144 dimFine=132  BFP=-1.192(-0.748)  fine=-1.163(-0.694)  fine_noQ=-2.060  ricfine=+1.192  fracfine>0=0.00  neff=19.1(max 32.0)  ffrac=0.93(min 0.86)  [3s]
+beta=1.00 P=0.202 dimH=144 dimFine=132  BFP=-1.845(-1.499)  fine=-1.765(-1.390)  fine_noQ=-2.631  ricfine=+1.182  fracfine>0=0.00  neff=17.6(max 31.9)  ffrac=0.94(min 0.88)  [4s]
+beta=1.50 P=0.305 dimH=144 dimFine=132  BFP=-2.950(-2.331)  fine=-2.865(-2.180)  fine_noQ=-3.698  ricfine=+1.180  fracfine>0=0.00  neff=17.3(max 28.5)  ffrac=0.93(min 0.73)  [5s]
+beta=2.00 P=0.531 dimH=144 dimFine=132  BFP=-2.392(-1.692)  fine=-2.140(-1.357)  fine_noQ=-3.002  ricfine=+1.195  fracfine>0=0.00  neff=25.7(max 35.5)  ffrac=0.91(min 0.78)  [6s]
+beta=2.50 P=0.724 dimH=144 dimFine=132  BFP=-2.208(-1.602)  fine=-1.896(-0.997)  fine_noQ=-2.780  ricfine=+1.181  fracfine>0=0.00  neff=25.0(max 42.4)  ffrac=0.88(min 0.77)  [7s]
