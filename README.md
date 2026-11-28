@@ -1,6 +1,6 @@
 # Shared now
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635026.svg)](https://doi.org/10.5281/zenodo.24635026)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635025.svg)](https://doi.org/10.5281/zenodo.24635025)
 
 A precise shared now, built from Turaq Rayn-McLean's observer and operator construction and computed exactly.
 
@@ -67,7 +67,7 @@ Run: `python3 construction/shared-now-his-construction_v1.0_11-28-2026.py` and `
 
 ## Cite
 
-Rayn-McLean, Turaq. Shared now: a precise shared now from the observer and operator construction, computed exactly. Zenodo, 2026. https://doi.org/10.5281/zenodo.24635026
+Rayn-McLean, Turaq. Shared now: a precise shared now from the observer and operator construction, computed exactly. Zenodo, 2026 (all versions; v2.0: 10.5281/zenodo.24635255). https://doi.org/10.5281/zenodo.24635025
 
 ## Credit and license
 
