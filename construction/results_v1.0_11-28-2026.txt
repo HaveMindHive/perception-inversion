@@ -1,0 +1,24 @@
+P4 |Pp Pf|^2 = 1  short leg = 1/2  |O Pf|^2 = 1  |H x|^2 to O,Pp,Pf = [1, 1, 1]
+P1/P2 pair overlap: x = 1/2  ring radius^2 = r**2 - 1/4 (r=1 -> 3/4 , r=1/2 -> 0 single point M=(1/2,0,0); r<1/2 none)
+P1 ring meets now axis (y=z=0) only if radius 0, i.e. r=1/2 -> [1/2]
+P3 2a = 180 - a -> [60] ; swing ring at 60: centre 1/2 radius sqrt(3)/2
+   r = 3/4  overlap ring radius sqrt(5)/4  equals 60-swing ring radius sqrt3/2 ? False
+   r = 1  overlap ring radius sqrt(3)/2  equals 60-swing ring radius sqrt3/2 ? True
+   r = 3/2  overlap ring radius sqrt(2)  equals 60-swing ring radius sqrt3/2 ? False
+   r = 2  overlap ring radius sqrt(15)/2  equals 60-swing ring radius sqrt3/2 ? False
+P4 r=1/2 tangency of Pp,Pf = (sqrt(3)/2, 0, 0) (on now axis), |O X| = sqrt3/2
+P4 points on the r=1 ring of Pp,Pf (dist^2 to Pp and Pf both 1): {'O': (1, 1), 'H': (1, 1), "H'": (1, 1), "O'": (1, 1)}
+P5 N=2: r=1 common points: ring (1-dim); r=1/2 tangency 0-points: 1
+P5 N=3: r=1 common points: [{x: sqrt(3)/3, y: 0, z: -sqrt(6)/3}, {x: sqrt(3)/3, y: 0, z: sqrt(6)/3}]; r=1/2 tangency 0-points: 3
+P5 N=4: r=1 common points: []; r=1/2 tangency 0-points: 6
+P5 N=4 centre distance^2 to vertices = 3/8 (not 1, so no common point; known circumradius sqrt(3/8))
+P6 every diameter pair is 1 lss apart and its now axis passes through M: True
+P6 can-fail: a mutual-1 triangle as diameters of one radius-1/2 sphere? circumradius 1/sqrt3 vs 1/2 -> False
+P7 a=30: observer sees 60, far end sees 150; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 a=45: observer sees 90, far end sees 135; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 a=105/2: observer sees 105, far end sees 255/2; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 a=60: observer sees 120, far end sees 120; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 a=15: observer sees 30, far end sees 165; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 a=80: observer sees 160, far end sees 100; tan(thO/4)tan(thP/2) = 1; signed (opposite facing) = -1
+P7 invariant holds for all tested a: True
+P8 tB = t1 + eps*(t2 - t1) at t2 = t1 -> t1 (eps drops out)

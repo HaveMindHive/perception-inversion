@@ -1,0 +1,51 @@
+# Shared now
+
+A precise shared now, built from Turaq Rayn-McLean's observer and operator construction and computed exactly.
+
+Physics has no accepted definition of a "now" that two observers share. This repository takes the construction Turaq Rayn-McLean described (the observation number line, November 2026) and computes it with exact arithmetic. Every modeling step cites his own words. The math underneath is known geometry and is credited below; the construction and its reading as a shared now are his.
+
+## The construction (his words)
+
+- An observer is fixed and an operator moves, always 1 lss apart: "simultaneously 1 lss from the observer at all times, the static now".
+- The now is the line between them: "they define the now as the axis that is the diameter leg".
+- The operator swings 30 degrees into past and future with the observer as the hinge. One swung position is "-" and one is "+".
+- A hidden third position, 1 lss from all three and above the axis, completes the equilateral triangle pyramid.
+- "the now is shared overlap", where the spheres of observable from each observation point meet.
+- "they are the same but not percieved to be the same, exactly as you find perception in a mirror", and "mirrors always show a facing change".
+- "the time lag is not real, its a two way perception".
+
+## Results (all exact, sympy; 8 of 8 pre-registered predictions held)
+
+1. **The 0 event.** Two observers 1 lss apart with his C = pi spheres (radius 1/2) meet at exactly one point, the centre of his "one" circle, on the now axis. With his C = 2 pi spheres (radius 1) they meet in a ring of radius sqrt(3)/2 that never touches the axis: "all points are never in the now".
+2. **N observers.** They share one exact 0 event only when every 1-lss leg is a diameter of the same C = pi sphere ("directly across"). Then every now axis crosses at that centre. Three observers all 1 lss apart cannot do this, so the rule can fail.
+3. **Same ring, two perceptions.** The swing ring is seen 2a wide from the observer and 180 - a from the far end, with tan(thetaO/4) tan(thetaP/2) = 1 for every swing a, and -1 with the facing change.
+4. **The shared now is the one both ends see alike.** The overlap ring of the two radius-1 spheres is exactly the 60 degree swing ring, the only ring both ends see the same (120 and 120). This holds only when the observable radius equals the 1-lss leg.
+5. **No lag.** With two-way perception and no lag, the simultaneity convention eps drops out entirely: the now does not depend on any clock-sync choice.
+
+A companion folder writes known quantum energies in his fold terms, F(n) = n/(Q - n):
+- the zero-point 1/2 is the now of the fold Q = 1;
+- oscillator levels n + 1/2 sit at the odd folds Q = 2n + 1;
+- every hydrogen line is Q(m - n)/(nm)^2 with Q = n + m;
+- neighbouring lines are (4Q/(Q^2 - 1))^2 / Q;
+- Casimir 1/120 is the alternating count -1/8 divided by 1 - 2 x 2^3 (his two projections, and the evens as the whole line at scale 2).
+
+These reproduce known numbers exactly. What they add is the reason in his terms.
+
+## What is known math
+
+Two-sphere intersections, the regular tetrahedron and octahedron, the isosceles half-angle identity, and the fact that instantaneous signals remove the simultaneity convention (Norton; Stanford Encyclopedia of Philosophy, "Conventionality of Simultaneity"). The eta and zeta relation behind the Casimir step is classical. We found no prior source that uses this construction as a definition of a shared now.
+
+## Open questions (for the author)
+
+Which sphere is the observable one (C = pi for the 0, C = 2 pi for the now, or both); what "directly across" fixes for N observers; how p/f = 1 and f/p = -1 sit on the "-" and "+" positions; which end sees the past operator bigger; and whether moving frames should be modelled at all.
+
+## Layout
+
+- `construction/` pre-registration, script, raw results, report
+- `perception-energy/` pre-registration, script, results, round-two answers
+
+Run: `python3 construction/shared-now-his-construction_v1.0_11-28-2026.py` and `python3 perception-energy/perception_quantum_energy_v1.0_11-27-2026.py` (needs sympy).
+
+## Credit and license
+
+Construction and definitions: Turaq Rayn-McLean. Computation made with Claude (Anthropic) under his direction. Apache-2.0.
