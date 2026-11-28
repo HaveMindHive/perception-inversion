@@ -82,7 +82,7 @@ Run: `python3 construction/shared-now-his-construction_v1.0_11-28-2026.py` and `
 
 ## Cite
 
-Rayn-McLean, Turaq. Shared now: a precise shared now from the observer and operator construction, computed exactly. Zenodo, 2026 (all versions; v3.0: 10.5281/zenodo.24635694). https://doi.org/10.5281/zenodo.24635025
+Rayn-McLean, Turaq. Shared now: a precise shared now from the observer and operator construction, computed exactly. Zenodo, 2026 (all versions; v4.0: 10.5281/zenodo.24638272). https://doi.org/10.5281/zenodo.24635025
 
 ## Credit and license
 
