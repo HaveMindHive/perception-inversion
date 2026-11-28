@@ -16,7 +16,11 @@ Physics has no accepted definition of a "now" that two observers share. This rep
 - "they are the same but not percieved to be the same, exactly as you find perception in a mirror", and "mirrors always show a facing change".
 - "the time lag is not real, its a two way perception".
 
-## Results (all exact, sympy; 8 of 8 pre-registered predictions held)
+## Correction from the author (11-28-2026)
+
+The first build below used plain spheres as the observable and put the 0 at the middle of the leg. The author corrected it: "the "now" appears when we have an observer, and its a singulare now composed of the doughnut shape overlap and the now is a focal point that only observer and its spheres can comprehend. it is a timeless now". Rebuilt from his words (`construction-v2/`): the circle of one (C = pi, diameter 1 lss) with the observer on its rim, rotated into past and future so the far end reaches 1 lss, is forced to be the horn torus. It is the only doughnut whose overlap is a single point, and that point is the observer. "three is that pulse overlapping to share a now, which is the diameter line between observer (stationary) and observer/operator". The 3-observer build is in progress.
+
+## First build (superseded where it conflicts with the correction above)
 
 1. **The 0 event.** Two observers 1 lss apart with his C = pi spheres (radius 1/2) meet at exactly one point, the centre of his "one" circle, on the now axis. With his C = 2 pi spheres (radius 1) they meet in a ring of radius sqrt(3)/2 that never touches the axis: "all points are never in the now".
 2. **N observers.** They share one exact 0 event only when every 1-lss leg is a diameter of the same C = pi sphere ("directly across"). Then every now axis crosses at that centre. Three observers all 1 lss apart cannot do this, so the rule can fail.
@@ -39,7 +43,7 @@ Two-sphere intersections, the regular tetrahedron and octahedron, the isosceles 
 
 ## Open questions (for the author)
 
-Which sphere is the observable one (C = pi for the 0, C = 2 pi for the now, or both); what "directly across" fixes for N observers; how p/f = 1 and f/p = -1 sit on the "-" and "+" positions; which end sees the past operator bigger; and whether moving frames should be modelled at all.
+How p/f = 1 and f/p = -1 sit on the "-" and "+" positions, and whether moving frames should be modelled at all. (Answered: the observable is the observer's doughnut; "the focus is always seen as bigger".)
 
 ## Layout
 
