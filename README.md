@@ -31,6 +31,22 @@ One circle of one (diameter 1 lss) holds both observers at the two ends of its d
 - At the 60 degree swing the projected operator P+- = (1/2, 0, +-sqrt(3)/2) is 1 lss from both observers; P+ and P- are sqrt(3) apart, 120 degrees at O.
 - The hidden third above the axis, (1/2, sqrt(6)/3, sqrt(3)/6), is 1 lss from O, O' and P+, outside the doughnut.
 
+### Machine-checked (`lean/`, Lean 4 + Mathlib)
+
+Every result below is a theorem in `lean/SharedNow_v1.1_11-28-2026.lean`, checked by the Lean kernel with only the standard axioms (propext, Classical.choice, Quot.sound): no sorry, no native_decide, nothing assumed.
+
+- `doughnut_focal`: the iris plane cuts the one doughnut into the past and future circles of one, touching only at the observer, the focal point.
+- `operator_path`: every swung position of the observer/operator is on the doughnut, 1 lss from the observer.
+- `silent_positions`: the two C = 2 pi reach circles cross exactly at the past and future positions, on the doughnut and 1 lss from both observers.
+- `hidden_third`: the hidden observer is 1 lss from the observer, the observer/operator and the future position, outside the doughnut.
+- `tick`: the right-handed turn about the now line ("time is the right handed ness") fixes both observers and carries the hidden observer onto the silent observer.
+- `tick_never_returns`, `silent_only_tick`: over all of time, forward and back, the silent observer is the only tick on the doughnut.
+- `mirror_is_time_reversal`: the mirror sends tick k to tick -k and leaves the silent observer fixed.
+- `focus_past`: "the focus is the past": from the past, the future (sqrt 3) and the hidden observer (sqrt 2) are outside the perception sphere; both observers sit at exactly 1.
+- `any_scale`: all of it holds at every size L > 0 ("it can be scaled to anything").
+
+The tick is proved as the turn itself, applied k times; it is not separately tied to the textbook cosine formula, which the result does not need.
+
 ## First build (superseded where it conflicts with the correction above)
 
 1. **The 0 event.** Two observers 1 lss apart with his C = pi spheres (radius 1/2) meet at exactly one point, the centre of his "one" circle, on the now axis. With his C = 2 pi spheres (radius 1) they meet in a ring of radius sqrt(3)/2 that never touches the axis: "all points are never in the now".
@@ -60,6 +76,7 @@ How p/f = 1 and f/p = -1 sit on the "-" and "+" positions, and whether moving fr
 
 - `construction/` pre-registration, script, raw results, report
 - `perception-energy/` pre-registration, script, results, round-two answers
+- `lean/` the machine-checked formalization and its axiom report
 
 Run: `python3 construction/shared-now-his-construction_v1.0_11-28-2026.py` and `python3 perception-energy/perception_quantum_energy_v1.0_11-27-2026.py` (needs sympy).
 
