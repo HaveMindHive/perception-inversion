@@ -1,5 +1,7 @@
 # Shared now
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635026.svg)](https://doi.org/10.5281/zenodo.24635026)
+
 A precise shared now, built from Turaq Rayn-McLean's observer and operator construction and computed exactly.
 
 Physics has no accepted definition of a "now" that two observers share. This repository takes the construction Turaq Rayn-McLean described (the observation number line, November 2026) and computes it with exact arithmetic. Every modeling step cites his own words. The math underneath is known geometry and is credited below; the construction and its reading as a shared now are his.
@@ -45,6 +47,10 @@ Which sphere is the observable one (C = pi for the 0, C = 2 pi for the now, or b
 - `perception-energy/` pre-registration, script, results, round-two answers
 
 Run: `python3 construction/shared-now-his-construction_v1.0_11-28-2026.py` and `python3 perception-energy/perception_quantum_energy_v1.0_11-27-2026.py` (needs sympy).
+
+## Cite
+
+Rayn-McLean, Turaq. Shared now: a precise shared now from the observer and operator construction, computed exactly. Zenodo, 2026. https://doi.org/10.5281/zenodo.24635026
 
 ## Credit and license
 
