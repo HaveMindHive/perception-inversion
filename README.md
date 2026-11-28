@@ -20,18 +20,16 @@ Physics has no accepted definition of a "now" that two observers share. This rep
 
 The first build below used plain spheres as the observable and put the 0 at the middle of the leg. The author corrected it: "the "now" appears when we have an observer, and its a singulare now composed of the doughnut shape overlap and the now is a focal point that only observer and its spheres can comprehend. it is a timeless now". Rebuilt from his words (`construction-v2/`): the circle of one (C = pi, diameter 1 lss) with the observer on its rim, rotated into past and future so the far end reaches 1 lss, is forced to be the horn torus. It is the only doughnut whose overlap is a single point, and that point is the observer. "three is that pulse overlapping to share a now, which is the diameter line between observer (stationary) and observer/operator". 
 
-### His 3: two doughnuts, one shared now (`construction-v2/`, exact sympy, 9 of 10 pre-registered predictions held)
+### His 3: one shared system (`construction-v3/`, exact sympy)
 
-The stationary observer O = (0,0,0) and the observer/operator O' = (1,0,0), 1 lss apart along the diameter of now, each with its horn-torus pulse, mirrored ("directly across, a mirror image").
+The author's correction: "its a shared system not two individual systems overlapping. its shared reality, not cocurrent individual realities". An earlier version here gave each observer its own doughnut and reported where they crossed; that was a misbuild and is withdrawn.
 
-- The two doughnuts differ by exactly 2(2x - 1)(x^2 - x + y^2 + z^2): they touch all the way round the circle of one, and cross on one curve in the mirror plane x = 1/2.
-- That shared-now curve is a Cassini oval, (y^2 + z^2)^2 + (y^2 - z^2)/2 = 3/16, with foci (1/2, 0, +-1/2) and distance product 1/2, exactly on the convex borderline (flat at its tips).
-- Its past and future tips are the hinge-projected operator P+- = (1/2, 0, +-sqrt(3)/2), 1 lss from both observers, where the doughnuts cross at 60 degrees. The straight-shifted operator Q+- = (1, 0, +-1) makes 1-lss squares whose centres are the oval's foci.
-- From either observer the curve spans 60 degrees each way in time and 45 degrees each way up.
-- The hidden thirds above the axis, (1/2, sqrt(6)/3, +-sqrt(3)/6), are 1 lss from O, O' and P+-, sit outside both doughnuts on the sqrt(3)/2 ring, and step arccos(1/3) = 70.5288 degrees round the now axis; with their mirrors the ring closes: 4 arccos(1/3) + 2 arccos(7/9) = 360 degrees.
-- Each observer sees the other's doughnut fill exactly a hemisphere, bounded by the plane through itself at right angles to the now, touching only at itself. The mirror swaps the doughnuts with opposite handedness: the facing change.
+One circle of one (diameter 1 lss) holds both observers at the two ends of its diameter: the stationary observer O and the observer/operator O'. One doughnut, the circle turned about the tangent at O:
 
-Known pieces, credited: the horn torus; the spiric sections of Perseus (a plane cuts one torus in a Cassini oval); the vesica; the tetrahedron angle arccos(1/3). We found no source for two mirrored horn-torus pulses meeting on this oval; that result is his construction's.
+- O is the doughnut's single focal point (its timeless now); O' sits on its outer reach, 1 lss away. The shared now is the diameter line O to O'.
+- The operator's past and future path is that outer reach: every swung position stays 1 lss from O.
+- At the 60 degree swing the projected operator P+- = (1/2, 0, +-sqrt(3)/2) is 1 lss from both observers; P+ and P- are sqrt(3) apart, 120 degrees at O.
+- The hidden third above the axis, (1/2, sqrt(6)/3, sqrt(3)/6), is 1 lss from O, O' and P+, outside the doughnut.
 
 ## First build (superseded where it conflicts with the correction above)
 
