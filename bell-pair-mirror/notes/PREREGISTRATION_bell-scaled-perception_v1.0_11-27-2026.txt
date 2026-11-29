@@ -1,0 +1,116 @@
+PREREGISTRATION: Bell weight from his scaled-perception law (follow-up, 11-27-2026)
+Written 11-27-2026 BEFORE any number of this follow-up was computed.
+
+HONESTY NOTE: while drafting the mapping below I did one line of algebra in my head for reading P1
+(|XA|^2 and |XB|^2 differ by 2 D cos, their sum does not depend on the angle), so P1 is not blind:
+its closed form was expected before the run. Every other reading is blind. Nothing below is tuned
+to the quantum answer; the readings were fixed from his text first.
+
+HIS WORDS (authoritative, innovation-targets_v1.0_11-27-2026/his-words-operator-now_v1.0_11-27-2026.txt)
+"the moving observer, projected into the past and future by 1 lss is an operator when it does just that,
+it is doing something, and being observed, it is an observer in motion. and it is the same operator at
+two places past, and future seen by the same observer simultaneously, the past operator must appear
+bigger tha the future operator to hold to our theory. but they are not actually any different, it is
+about scaled perception"
+
+SCALE LAWS OF HIS FOUND IN THE CORPUS (quoted)
+L1 (ONL_HIS_CONSTRUCTION_VERBATIM:100-105). His words: "so equidistant, but perceived as this, and its
+   weird, in a sense its a shortening, but its the mirror of that shortening- what we dont focus on, so in
+   a sense it seems further away, but lets consider that, scale of smaller, not furhter away".
+   Built law (ONL:101-105): "eyes = observer/operator (baseline 1), focus = his 3 (60 deg vergence,
+   distance sqrt3/2). Perceived scale s(phi) = true distance / distance read from vergence." Values
+   1 at focus, 0.93 at 30, 0.82 at 45, 0.65 at 60, 0.37 at 75. Exact form used here (re-derived from
+   eyes-focus-model_v1.0_11-15-2026.py, reproduces those values): eyes at (+-1/2, 0), object at
+   distance D, offset phi; the read distance d is the midline point on the circle through both eyes
+   and the object: c = (D^2 - 1/4)/(2 D cos phi), d = c + sqrt(c^2 + 1/4), s(phi; D) = D/d.
+   Free scale: D (focus distance).
+L2 (PIT whitepaper v2.2, D6, line 129): "The pair mirror ratio is F_AB(X) = |XA|^2/|XB|^2. The shared
+   mirror M_AB is the circle F_AB = 1, the points equally far from A and B."
+   Thm 7.2 (line 268): "Omega_B(X)/Omega_A(X) = F_AB(X)", the ratio of the two personal scales.
+   Thm 23.3 (line 689-690): "A reads F_A = n/(Q - n) and B reads F_B = (Q - n)/n. F_A*F_B = 1 at every
+   point, so ln F_A + ln F_B = 0 identically."
+   Free scale: D (how far the now point X is from the hinge), cancels or not, to be seen.
+
+MAPPING (fixed for every reading, from his words)
+- ONE observer at the hinge O (origin). The operator is projected by the 1 lss leg into the past and the
+  future: the SAME operator seen at two places at once, the two ends of the leg, A_past = O + u/2 and
+  A_future = O - u/2 (leg length 1 lss, "they are not actually any different": equal true distance 1/2
+  from O). u = unit vector of the setting (station A: angle a; station B: angle b).
+- The shared now: direction lambda on the circle (C = pi circle; only directions enter), the now point
+  X = D * (cos lambda, sin lambda). Focus of the observer = the now.
+- Outcome at a station: +1 if the end of the leg at +u is the one that appears bigger (is the past),
+  else -1. "The past must appear bigger" therefore labels which end is the past. Under both L1 and L2
+  the +u end appears bigger exactly when cos(setting - lambda) > 0, so A = sgn cos(a - lambda).
+- The two Bell stations are the same operator's past and future images: the mirror. Station B carries
+  the minus sign: B = - sgn cos(b - lambda). (As in the previous run.)
+- Locality kept: A uses only (a, lambda), B only (b, lambda).
+- The shared now is weighted by perceived size, computed from station A's leg (one operator, one
+  observer). Readings with both legs are run as the check, not as the answer.
+
+READINGS (weight w(lambda), unnormalised)
+P1  L2, perceived ASYMMETRY between past and future images (how much bigger the past looks):
+    w = |F - 1|/(F + 1), F = F_{past,future}(X) = |X A_past|^2/|X A_future|^2  (= |tanh(ln F / 2)|,
+    the distance from his shared mirror F = 1 in his own log units). D in candidate list below.
+P2  L2, perceived size share of the bigger (past) image: w = max(F, 1/F)/(1 + max(F, 1/F)).
+P3  L2, the ratio itself: w = max(F, 1/F) (past size over future size).
+P4  L1, perceived scale of the past image at offset phi = fold(a - lambda) into [0, 90 deg]:
+    w = s(phi; D).
+P5  L1, past minus future: the future image sits at offset 180 - phi, behind the eyes' line; L1 gives it
+    no reading there (s = 0), so P5 = P4. Stated, not separately run.
+P1s P1 with both stations' legs multiplied (both pairs define the now at once). Check only.
+P1-3D  P1 on the sphere: X = D * lambda (unit 3-vector), legs +- a/2.
+
+FREE SCALE D, candidates from his text only (each tested, none chosen by result)
+  D = 1/2   (half the 1 lss leg; the foot, ONLObservationNow.lean three_legs)
+  D = sqrt3/2 (his 3: apex height, the focus used in ONL:105 and the 0.866 ring)
+  D = 1     (1 lss)
+  D = pi/2  (radius of the C = pi circle)
+  D -> infinity (limit, D = 1e6)
+
+PRODUCT-1 CHECK
+  For L2: is (past size / future size) * (future size / past size) = 1, i.e. F_{past,future} *
+  F_{future,past} = 1, the same form as Thm 23.3? (expected yes, by definition). Also report whether the
+  normalised sizes S_past * S_future or S_past + S_future have a fixed value.
+  For L1: is s(past) * s(future) = 1 for any D? (expected no.)
+
+WHAT COUNTS (same bar as the previous run)
+- Reproduces the singlet: max |E(a,b) + cos(a - b)| over a 1-degree grid below 1e-3, and both
+  marginals |<A>|, |<B>| below 1e-3 for every setting pair (no signalling).
+- Reaches 2 sqrt 2: |CHSH| at a = 0, a' = 90, b = 45, b' = -45 equal to 2.828427 within 1e-3, and the
+  max over the 5-degree grid within 1e-3 of 2.828427 (does not exceed it).
+- Reduction: report max over phi of |w/w(0) - |cos phi|| (does the weight equal the R3 projection
+  weight up to a constant?).
+- A reading that hits for one D but not others is reported as that, with every D listed.
+
+GENERIC CHECK (other scale laws, same asymmetry form as P1)
+  w = |g(|XA|) - g(|XB|)| / (g(|XA|) + g(|XB|)) for g(r) = r^-2 (his, = P1), r^-1 (linear angular size),
+  r^-3, r^-4, exp(-r), and the un-normalised inverse-square difference |r_A^-2 - r_B^-2|.
+  Expected: only the inverse-square normalised form is exactly |cos| for every D.
+
+LEAN (only if a reading reproduces exactly): new file BellScaledPerception_v1.0_11-27-2026.lean,
+  the weight identity (his pair-mirror asymmetry = k |cos(a - lambda)|), and E = -cos(a - b).
+
+STOP RULE: where his words leave a choice (which reading of "perceived size"; one leg or both; D), all
+are reported and the choice goes to him as a question. No reading is promoted because it matches.
+
+======================================================================
+ADDENDUM (added mid-run, 11-27-2026)
+His words arrived mid-run, verbatim:
+ (1) "past and future absolutely equal 1, past/future is 1 static time. future/past is 0/1 time to be
+     precice in my theory. so they are both 1 but are different 1s"
+ (2) REPLACING the 0/1 line: "okay so let me redifine that- f/p is -1. p/f is 1"
+WHAT WAS ALREADY COMPUTED before (1) and (2): the whole run above (P1 to P4, P1s, P1-3D, the product-1
+check F_AB * F_BA = 1, the generic check) and the Lean weight identity and E = -cos(a - b). In that
+run station B's minus sign was put in by hand ("the mirror", as in the previous run).
+NEW TEST, written after (2), before computing it:
+ - Each station reads the size asymmetry of its own leg in an ORDER. p/f order: R_pf = ln(size_past /
+   size_future) = ln(rB^2/rA^2); f/p order: R_fp = ln(size_future/size_past) = -R_pf (ln F_A + ln F_B = 0,
+   PIT Thm 23.3). Facing of a reading = its sign. His "p/f is 1" = the +1 facing, "f/p is -1" = the -1
+   facing. Weight = |tanh(R/2)| = P1, the same for both orders.
+ - Station A reads p/f, station B reads f/p (one operator, its past and future images, one per station).
+   Outcomes = sgn R. NO sign inserted by hand.
+ - Counts: E(a, b) = -cos(a - b) on the 1-degree grid within 1e-3, marginals 0, CHSH 2.828427.
+ - Controls: both stations read p/f, both read f/p (expected +cos(a - b), the copy, not the singlet).
+ - Open reading of "both 1 but different 1s" (not resolved by me): (i) the facings +1/-1 of the log
+   reading (used here); (ii) the magnitude: p/f = 1 only on his shared mirror F = 1. Under (ii) the
+   weight |F - 1|/(F + 1) is 0 exactly there; recorded as a question for him.

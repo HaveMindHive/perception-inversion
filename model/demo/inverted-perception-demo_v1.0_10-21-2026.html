@@ -1,0 +1,860 @@
+<meta charset="utf-8">
+<title>Inverted Perception Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column (66ch) with live figures that break out to the full 1120px; the hero IS the inversion. */
+:root{
+  --bg:#EDF0F5; --surface:#DFE5EE; --ink:#131A2C; --muted:#56607A; --line:#C3CBD8;
+  --image:#2E48C8; --moon:#A8740A; --warn:#B23A48;
+  --display:"Gloock", Georgia, "Times New Roman", serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0A0F1D; --surface:#131B30; --ink:#E4E8F2; --muted:#8C96AE; --line:#253049;
+  --image:#8EA2FF; --moon:#F0C04A; --warn:#FF7A88; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0A0F1D; --surface:#131B30; --ink:#E4E8F2; --muted:#8C96AE; --line:#253049;
+  --image:#8EA2FF; --moon:#F0C04A; --warn:#FF7A88; color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font:17px/1.62 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:40px 96px}
+.col{max-width:66ch}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.7rem,7.5vw,5.6rem);line-height:1}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08}
+h3{font:600 1.05rem/1.3 var(--body);margin:0}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+.eyebrow{font:500 .74rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.lede{font-size:1.2rem;color:var(--ink)}
+.muted{color:var(--muted)}
+em.i{font-style:normal;color:var(--image)}
+em.m{font-style:normal;color:var(--moon)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+section{border-top:1px solid var(--line);padding-block:64px 0;margin-top:64px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:22px}
+canvas{display:block;width:100%;max-width:100%}
+.hero-cv{height:clamp(360px,52vw,600px);cursor:crosshair;touch-action:pan-y;border-radius:4px}
+.readout{font:400 .86rem/1.5 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px}
+.readout b{font-weight:500;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:28px}
+.row > *{flex:1 1 380px;min-width:0}
+.fig{display:flex;flex-direction:column;gap:10px}
+.fig canvas{height:280px}
+.cap{font-size:.92rem;color:var(--muted)}
+.snap-cv{height:clamp(340px,60vw,520px);cursor:grab;touch-action:none;background:var(--surface);border-radius:4px}
+.snap-cv:active{cursor:grabbing}
+.controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 200px}
+.ctl label{font:500 .78rem/1.2 var(--mono);color:var(--muted);letter-spacing:.04em}
+.ctl output{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--image)}
+button,select{font:500 .9rem/1 var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--image)}
+:focus-visible{outline:2px solid var(--image);outline-offset:2px}
+.moonpair{display:flex;align-items:flex-end;gap:36px;padding-block:8px}
+.moonpair div{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 .78rem/1.2 var(--mono);color:var(--muted)}
+.disc{border-radius:50%;background:var(--moon);box-shadow:0 0 24px color-mix(in srgb,var(--moon) 45%,transparent)}
+.big{font:400 clamp(2.4rem,6vw,3.6rem)/1 var(--display);color:var(--moon);font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .74rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.ledger{display:flex;flex-wrap:wrap;gap:28px}
+.ledger > div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ledger ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.tag{font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:2px;align-self:flex-start}
+.tag.out{color:var(--warn);border:1px solid var(--warn)}
+.tag.in{color:var(--image);border:1px solid var(--image)}
+ol.dec{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.stage{position:relative;border-radius:6px;overflow:hidden;background:#05070f}
+#geo3d{height:clamp(420px,62vw,700px)}
+.stage-label{position:absolute;left:0;top:0;right:0;padding:16px 18px 40px;background:linear-gradient(rgba(5,7,15,.82),rgba(5,7,15,0));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.stage-label b{font:400 clamp(1.3rem,3vw,2rem)/1.1 var(--display);color:#F3F5FA;text-shadow:0 2px 18px #000}
+.stage-label span{font:400 .78rem/1.4 var(--mono);color:#AEB7CC;letter-spacing:.06em;max-width:46ch;text-shadow:0 1px 8px #000}
+.stage-hint{position:absolute;right:16px;bottom:12px;font:400 .72rem/1 var(--mono);color:#8C96AE;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.shot img{display:block;width:100%;height:auto;border-radius:6px;background:var(--surface)}
+.shot.banner img{aspect-ratio:21/9;object-fit:cover}
+.shot.banner.moon img{aspect-ratio:16/10;object-position:50% 0}
+.row .shot img{aspect-ratio:16/10;object-fit:cover}
+[hidden]{display:none!important}
+.shot figcaption{font-size:.88rem;color:var(--muted)}
+.shot figcaption i{font-style:normal;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+.diptych{display:flex;flex-wrap:wrap;gap:24px}
+.pane{flex:1 1 380px;min-width:0;margin:0;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:8px;background:#070b18;color:#E4E8F2}
+.pane .eyebrow{color:#8C96AE}
+.pane h3{font:400 1.6rem/1.15 var(--display);color:#F3F5FA}
+.pane figcaption{display:flex;flex-direction:column;gap:6px}
+.pane canvas{height:clamp(320px,38vw,440px);border-radius:6px}
+.pane .ctl label{color:#8C96AE}.pane .ctl output{color:#F3F5FA}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.92rem;color:#C7CEDD}
+.legend li{position:relative;padding-left:20px}
+.legend i{position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%}
+.legend b{color:#F3F5FA;font-weight:600}
+.tabs button[aria-pressed="true"]{border-color:var(--image);color:var(--image)}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto} }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Inverted Perception Model · tUrUq · Have Mind Media · 10-21-2026</span>
+  <h1>Perceiving is the inversion.</h1>
+  <p class="lede col">The Earth and the sky are not turned inside out. Perception is. Each of us carries a bubble, and the world we see is the physical world inverted through it, the same move Mostafa Abdelkader used in 1983 to map the whole cosmos into a hollow Earth.</p>
+  <canvas id="hero" class="hero-cv" aria-label="Live sphere inversion: a grid of straight lines in the physical world and its inverted image inside the perceiver's bubble. Move the pointer to place a point and see where it is perceived."></canvas>
+  <div class="readout" id="heroRead" aria-live="polite"></div>
+  <p class="cap col">Move your pointer anywhere. Grey: straight lines of the physical world. <em class="i">Blue</em>: the same lines inverted into the bubble, P′ = a²P/|P|². Every straight line becomes a circle through the centre, and everything infinitely far, in every direction, lands on that one centre point, exactly one bubble-radius from you.</p>
+</header>
+
+<section id="geo3d-sec">
+  <span class="eyebrow">The inverted Earth, in three dimensions</span>
+  <h2>Turn the cosmos inside out</h2>
+  <p class="col">Slide from the physical cosmos to Abdelkader's Geocosmos. Every object travels along its own line through the Earth's centre until it lands at a²/r. Halfway there, at the mirror moment, the entire cosmos lies flat on the shell, people included. Past that point the sky pours inside: the Sun, the Moon and every star fold into a small glowing ball at the centre, sunlight bends into arcs, and people stand on the inner surface with their heads toward the middle. Then step inside and look around.</p>
+  <div class="stage">
+    <canvas id="geo3d" aria-label="3D model of the Earth morphing into Abdelkader's inverted Earth: the stars, Sun and Moon move inside the shell and people end up standing on the inner surface."></canvas>
+    <div class="stage-label"><b id="stageTitle">The physical cosmos</b><span id="stageSub">Stars, Sun and Moon outside. People stand on the outer surface.</span></div>
+    <div class="stage-hint">drag to look around</div>
+  </div>
+  <div class="controls">
+    <button type="button" id="playInv">Play the inversion</button>
+    <div class="ctl"><label for="morph">PHYSICAL → INVERTED <output id="morphO">0%</output></label><input id="morph" type="range" min="0" max="1" step="0.001" value="0"></div>
+    <div class="controls tabs" role="group" aria-label="Camera">
+      <button type="button" id="camOut" aria-pressed="true">Outside, cut open</button>
+      <button type="button" id="camIn" aria-pressed="false">Stand inside</button>
+    </div>
+  </div>
+  <p class="cap col">Distances to the Sun, Moon and stars are squeezed so they fit on screen. Each object follows r → r^(1−2t), which equals a²/r at the end. People are drawn far taller than life so you can watch them flip.</p>
+  <div class="row">
+    <figure class="shot"><img src="img/hollow-earth-interior.webp" alt="Illustration: standing on the inside of a hollow Earth, land curving up into a ceiling, a small sphere of stars and a sun at the centre." width="1344" height="768"><figcaption>Standing inside the Geocosmos: the ground rises into the sky, and the whole cosmos hangs in the middle. <i>AI ILLUSTRATION</i></figcaption></figure>
+    <figure class="shot"><img src="img/mind-inverted.webp" alt="Illustration: a translucent glass head with a whole landscape, moon and stars inside it." width="1216" height="832"><figcaption>The same move on you: the world you see lives inside your own bubble. <i>AI ILLUSTRATION</i></figcaption></figure>
+  </div>
+</section>
+
+<section id="views">
+  <span class="eyebrow">0 · One move, two bubbles</span>
+  <h2>The inverted Earth, and the inverted you</h2>
+  <p class="col">In 1983 Abdelkader turned the cosmos inside out through the Earth's surface. tUrUq's claim is that perception makes the same move through your own bubble. Watch them fold together. Each thing slides along its line through the centre, lies flat on the shell at the mirror moment, then lands inside, upside down, with the farthest things closest to the middle.</p>
+  <div class="controls">
+    <button type="button" id="foldPlay">Play the fold</button>
+    <div class="ctl"><label for="fold">PHYSICAL → INVERTED <output id="foldO">0%</output></label><input id="fold" type="range" min="0" max="1" step="0.001" value="0"></div>
+    <span class="mono muted" id="foldStage">The physical world</span>
+  </div>
+  <div class="diptych">
+    <figure class="pane">
+      <figcaption><span class="eyebrow">Abdelkader · 1983</span><h3>The Earth as the mirror</h3></figcaption>
+      <canvas id="paneEarth" aria-label="The Earth with the stars, Sun, Moon and people around it, folding through its surface until the cosmos sits inside the shell and people stand on the inside."></canvas>
+      <ul class="legend">
+        <li><i style="background:#F0C04A"></i>People turn over and stand on the inside, heads toward the centre</li>
+        <li><i style="background:#FFD27A"></i>Sun: 150 million km out becomes <b>271 m</b> from the centre</li>
+        <li><i style="background:#C9CCD4"></i>Moon: 384,400 km out becomes <b>106 km</b> from the centre</li>
+        <li><i style="background:#9FB2FF"></i>Every star lands on <b>the centre point</b></li>
+        <li><i style="background:#FFD27A;opacity:.6"></i>Straight sunbeams become arcs</li>
+      </ul>
+    </figure>
+    <figure class="pane">
+      <figcaption><span class="eyebrow">tUrUq · 2026</span><h3>Your bubble as the mirror</h3></figcaption>
+      <canvas id="paneYou" aria-label="You on the surface of your perception bubble with a flower, a friend, a tree, a house, a hill, the Moon and stars around you, folding into the bubble until the farthest things sit at its centre."></canvas>
+      <ul class="legend" id="youLegend"></ul>
+      <div class="ctl"><label for="youA">IF YOUR BUBBLE IS <output id="youAO"></output> ACROSS TO ITS CENTRE</label><input id="youA" type="range" min="0" max="3" step="0.01" value="1"></div>
+    </figure>
+  </div>
+  <p class="cap col">Distances are squeezed so everything fits in the drawings; the numbers in the legends are exact. Every object follows r → r^(1−2t), the same path as the 3D scene above, reaching a²/r at the end.</p>
+</section>
+
+<section id="bubble">
+  <span class="eyebrow">1 · The perceiver's bubble</span>
+  <h2>A finite horizon, a mirror up close, and one prediction only inversion makes</h2>
+  <div class="col stack">
+    <p>You stand on a bubble of radius <span class="mono">a</span>. A thing at physical distance <span class="mono">d</span> straight out is perceived at <span class="mono">d′ = a·d/(a+d)</span>. Near you that is almost <span class="mono">d</span>: up close, the map is a mirror, and the scene sits "behind the glass". Far away it flattens out at <span class="mono">a</span>. Nothing you see is farther than your horizon.</p>
+    <p>The part a plain distance law cannot copy is <b>direction</b>. Two things at the same physical distance are perceived at different distances depending on where they sit relative to the bubble's axis. The ratio is <span class="mono">(a+d)/√(a²+d²)</span>. It is 1 up close, 1 far away, and peaks at exactly <b>√2 when d = a</b>. That peak was checked symbolically.</p>
+  </div>
+  <div class="row">
+    <figure class="fig" style="margin:0">
+      <canvas id="chDist" aria-label="Perceived distance against physical distance, straight out and to the side, both levelling off at the horizon a."></canvas>
+      <figcaption class="cap"><em class="i">Straight out</em> and <b>to the side</b>, in units of <span class="mono">a</span>. Both level off at the horizon, at different rates.</figcaption>
+    </figure>
+    <figure class="fig" style="margin:0">
+      <canvas id="chAniso" aria-label="Direction ratio against distance on a log scale, peaking at the square root of two at d equals a."></canvas>
+      <figcaption class="cap">The direction ratio. A curve with this exact shape, peaking at √2 where the distance equals the bubble's size, is the test.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="snapshot">
+  <figure class="shot banner"><img src="img/eye-sphere.webp" alt="Illustration: an eye whose cornea reflects the whole sky wrapped into a sphere." width="1344" height="768"><figcaption>Round eyes, round pictures: the sky arrives already wrapped into a sphere. <i>AI ILLUSTRATION</i></figcaption></figure>
+  <span class="eyebrow">2 · The focus snapshot</span>
+  <h2>Focus is the one undistorted point. The periphery grows. Behind you is unbounded.</h2>
+  <div class="col stack">
+    <p>tUrUq: perception has a focus, the bubble always faces it, and focus is a static thing that only means something in a snapshot of time. Peripheral is possibility.</p>
+    <p>So each snapshot is the visual sphere inverted about the point directly behind your focus. Inverting a sphere is stereographic projection, which keeps round things round. Sizes grow by <span class="mono">2/(1+cos θ)</span> with angle θ from focus. The front half of your world becomes a disc of twice its own area. The back half fills everything else, without end.</p>
+    <p>Drag to turn your focus. A focus shift is a jump from one picture to another, and the two pictures are related by a Möbius map: cross-ratio is preserved to 4×10⁻¹⁴, while a flat-perspective camera misses by 31.</p>
+  </div>
+  <canvas id="snap" class="snap-cv" aria-label="Star field seen through the focus snapshot. The centre is the focus; stars grow larger away from it. Drag to change focus."></canvas>
+  <div class="controls">
+    <button id="toMoon" type="button">Look at the moon</button>
+    <button id="jump" type="button">Jump focus</button>
+    <div class="readout" id="snapRead" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="moon">
+  <figure class="shot banner moon"><img src="img/moon-behind-atmosphere.webp" alt="Illustration: a huge golden moon rising on the horizon behind a thin glowing layer of atmosphere." width="1216" height="832"><figcaption>The horizon moon, seen through the sky's own sphere. <i>AI ILLUSTRATION</i></figcaption></figure>
+  <span class="eyebrow">3 · The moon is behind the atmosphere</span>
+  <h2>The horizon moon, from the sky's shape and your bubble</h2>
+  <div class="col stack">
+    <p>Look straight at the moon and the focus snapshot keeps it at scale 1, so it cannot be the moon illusion. tUrUq's correction: <i>the moon is behind the atmosphere.</i> We see it on the sky's own sphere. That sphere is only <span class="mono">h</span> away overhead, but hundreds of kilometres away toward the horizon, because your line of sight skims along it.</p>
+    <p>On its own, that dome is far too strong. Your bubble compresses the distance the same way it compresses everything, <span class="mono">d′ = a·s/(a+s)</span>, and the result lands right in moon-illusion range.</p>
+  </div>
+  <div class="row">
+    <div class="fig">
+      <canvas id="dome" style="height:300px" aria-label="Cross-section of the Earth and atmosphere, heights exaggerated, with the line of sight at the chosen elevation."></canvas>
+      <div class="controls">
+        <div class="ctl"><label for="elev">ELEVATION <output id="elevO"></output></label><input id="elev" type="range" min="0" max="90" step="1" value="0"></div>
+        <div class="ctl"><label for="aoh">BUBBLE a / ATMOSPHERE h <output id="aohO"></output></label><input id="aoh" type="range" min="0.25" max="3" step="0.05" value="1"></div>
+        <button type="button" id="rise">Play moonrise</button>
+        <div class="ctl" style="flex:0 1 auto"><label for="hkm">ATMOSPHERE h</label>
+          <select id="hkm"><option value="8.5" selected>8.5 km</option><option value="20">20 km</option><option value="100">100 km</option></select></div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="moonpair" aria-hidden="true">
+        <div><span class="disc" id="dZen"></span>overhead</div>
+        <div><span class="disc" id="dNow"></span><span id="dNowL"></span></div>
+        <div style="align-items:flex-start;gap:6px"><span class="big" id="bigM"></span><span>perceived size vs overhead</span></div>
+      </div>
+      <canvas id="chMoon" style="height:240px" aria-label="Perceived moon size against elevation for the chosen bubble size, with the a equals h reference curve."></canvas>
+      <div class="readout" id="moonRead" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="col stack">
+    <p>When the bubble reaches exactly to the sky overhead (<span class="mono">a = h</span>), the curve becomes <span class="mono">2/(1+sin e)</span>. That is the same curve the zenith-pointed sphere inversion gives, reached by a completely different route. For a real atmosphere, 8.5 to 20 km, it gives about <b>1.95× at the horizon and 1.33× at 30°</b>.</p>
+    <p class="muted">On the record: two first claims were too broad. One said the match held within 1% for any atmosphere height. The other said the horizon value stayed between 1.9 and 2.0 up to 100 km. At 100 km the Earth's curvature pulls the horizon down to 1.84, so both claims now name the heights they cover. The test was kept just as strict. Pick 100 km above to see it.</p>
+  </div>
+</section>
+
+<section id="ledger">
+  <span class="eyebrow">4 · The ledger</span>
+  <h2>What changed along the way, and what stands</h2>
+  <div class="ledger">
+    <div>
+      <span class="tag out">Revised</span>
+      <ul>
+        <li><b>Local c.</b> Abdelkader's c·(r/a)² turned out to be a coordinate speed. Rulers shrink by the same factor, so measured speed stays c. Whether c is local to each perceiver is an open question again.</li>
+        <li><b>The shared now.</b> The mirror-line timing is one valid way to set clocks, not yet a derivation. It needs a test that could come out the other way.</li>
+        <li><b>Units of Q.</b> Q was used as a length in one place and an area in another. It needs a physical unit.</li>
+        <li><b>Number patterns.</b> Some results hold for any similar Q, so they were set aside as not specific to perception.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag in">Stands</span>
+      <ul>
+        <li>Abdelkader's paper rebuilt, equations 1 to 16 checked.</li>
+        <li>The mirror line: one inversion is Geocosmos, the fold is two inversions, fixed points 0 and Q−1, the 4/Q gap.</li>
+        <li>The bubble's finite horizon, near-field mirror and √2 direction peak.</li>
+        <li>The focus snapshot and its Möbius focus shifts.</li>
+        <li>The moon on the sky's sphere, compressed by the bubble.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col stack">
+    <h3>Limits, stated plainly</h3>
+    <p><span class="mono">a = h</span> is a choice, natural but not derived. With <span class="mono">a</span> free, any horizon number fits, so the real test is the <b>shape</b> of the curve over elevation. The two routes to <span class="mono">2/(1+sin e)</span> share one inversion law, so their agreement is not independent proof. "We head where we face" is not in the math yet; snapshots are still.</p>
+  </div>
+</section>
+
+<section id="tests">
+  <span class="eyebrow">5 · Written down before any data</span>
+  <h2>How each piece can die</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Model</th><th>Dead if</th></tr></thead>
+      <tbody>
+        <tr><td>Bubble, direction</td><td>No direction dependence shaped like (a+d)/√(a²+d²), or a peak no single a can fit</td></tr>
+        <tr><td>Bubble, depth</td><td>Depth-to-width doesn't fall as a/(a+d) with the same a</td></tr>
+        <tr><td>Focus snapshot</td><td>Equal-size things off focus aren't seen enlarged by 2/(1+cos θ)</td></tr>
+        <tr><td>Moon behind the atmosphere</td><td>The illusion over elevation isn't (a+h)/(a·sin e + h) for any single a/h</td></tr>
+        <tr><td>… with a = h</td><td>Horizon illusion clearly below about 1.9, or the 30° value not about 1.33</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col stack">
+    <h3>Open decisions (tUrUq's call)</h3>
+    <ol class="dec">
+      <li><b>What is seen:</b> the inverted image itself (shapes kept, far things collapse to a point) or the image's distance along the line of sight (a finite sky dome)?</li>
+      <li><b>What the bubble's size is:</b> the horizon, or the sky overhead? Its unit sets Q.</li>
+      <li><b>Two spheres at once:</b> a body sphere pointed up that carries the moon, and a gaze snapshot centred on focus that carries the periphery?</li>
+      <li><b>Next test:</b> measured moon-illusion strength by elevation, against the shape above.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <p>Source: M. A. Abdelkader, "A Geocosmos: Mapping Outer Space Into a Hollow Earth," <i>Speculations in Science and Technology</i> 6(1):81–89, 1983. Theory: tUrUq. Every number on this page is computed live in your browser from the same formulas as the model's check scripts, all of which pass.</p>
+  <p class="mono">Epoch Geometry [1 = −1]</p>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const colors = () => ({bg:css('--bg'),surface:css('--surface'),ink:css('--ink'),muted:css('--muted'),line:css('--line'),image:css('--image'),moon:css('--moon')});
+const MONO = '11px "IBM Plex Mono", ui-monospace, monospace';
+function fit(cv){
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  const W = Math.round(r.width*d), H = Math.round(r.height*d);
+  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+  const c = cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); return [c, r.width, r.height];
+}
+const f2 = x => x.toFixed(2);
+const fitText = (c, s, x, y, w) => c.fillText(s, Math.max(8, Math.min(x, w - c.measureText(s).width - 8)), y);
+
+/* ---------- hero: live inversion ---------- */
+const hero = document.getElementById('hero'), heroRead = document.getElementById('heroRead');
+let probe = null, heroVisible = true;
+const t0 = performance.now();
+function heroGeom(w,h){ const R = Math.min(w*0.2, h*0.3); return {R, cx:w/2, cy:h*0.55}; }
+function drawHero(now){
+  const [c,w,h] = fit(hero), T = colors(), {R,cx,cy} = heroGeom(w,h);
+  const S = (x,y) => [cx + x*R, cy - y*R];
+  c.fillStyle = T.bg; c.fillRect(0,0,w,h);
+  const g = 0.5, X = w/2/R + 1, Y = h/R + 1;
+  c.save(); c.beginPath(); c.rect(0,0,w,h); c.arc(cx,cy,R,0,2*Math.PI); c.clip('evenodd');
+  c.strokeStyle = T.line; c.lineWidth = 1; c.beginPath();
+  for (let k = -Math.ceil(X/g); k <= Math.ceil(X/g); k++){ const sx = S(k*g,0)[0]; c.moveTo(sx,0); c.lineTo(sx,h); }
+  for (let k = -Math.ceil(Y/g); k <= Math.ceil(Y/g); k++){ const sy = S(0,k*g)[1]; c.moveTo(0,sy); c.lineTo(w,sy); }
+  c.stroke(); c.restore();
+  c.fillStyle = T.surface; c.beginPath(); c.arc(cx,cy,R,0,2*Math.PI); c.fill();
+  c.save(); c.beginPath(); c.arc(cx,cy,R,0,2*Math.PI); c.clip();
+  c.strokeStyle = T.image; c.lineWidth = 0.9;
+  const K = 44, Kshow = reduce ? K : Math.min(K, (now - t0)/35);
+  for (let k = 1; k <= Kshow; k++){
+    const v = k*g, rr = R/(2*v); c.globalAlpha = Math.max(0.1, 0.95 - k/K);
+    for (const s of [1,-1]){
+      c.beginPath(); c.arc(cx + s*rr, cy, rr, 0, 2*Math.PI); c.stroke();
+      c.beginPath(); c.arc(cx, cy - s*rr, rr, 0, 2*Math.PI); c.stroke();
+    }
+  }
+  c.globalAlpha = 1; c.beginPath(); c.moveTo(cx-R,cy); c.lineTo(cx+R,cy); c.moveTo(cx,cy-R); c.lineTo(cx,cy+R); c.stroke();
+  c.restore();
+  c.strokeStyle = T.ink; c.lineWidth = 1.5; c.beginPath(); c.arc(cx,cy,R,0,2*Math.PI); c.stroke();
+
+  // probe
+  let P = probe;
+  if (!P){
+    const t = reduce ? 2 : (now - t0)/1000;
+    const r = 1.06*Math.exp(1.9*(0.5 - 0.5*Math.cos(0.42*t))), ang = 1.15 + 0.5*Math.sin(0.23*t);
+    P = [r*Math.cos(ang), r*Math.sin(ang)];
+  }
+  const d2 = P[0]*P[0] + P[1]*P[1];
+  const O = [0,1];
+  if (d2 > 1e-4){
+    const Pi = [P[0]/d2, P[1]/d2];
+    const phys = d2 >= 1 ? P : Pi, img = d2 >= 1 ? Pi : P;
+    const [px,py] = S(...phys), [ix,iy] = S(...img), [ox,oy] = S(...O);
+    c.setLineDash([3,4]); c.strokeStyle = T.muted; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(cx,cy); c.lineTo(px,py); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = T.ink; c.globalAlpha = 0.5; c.beginPath(); c.moveTo(ox,oy); c.lineTo(px,py); c.stroke();
+    c.globalAlpha = 1; c.strokeStyle = T.image; c.lineWidth = 2; c.beginPath(); c.moveTo(ox,oy); c.lineTo(ix,iy); c.stroke();
+    c.fillStyle = T.ink; c.beginPath(); c.arc(px,py,5,0,2*Math.PI); c.fill();
+    c.fillStyle = T.image; c.beginPath(); c.arc(ix,iy,5,0,2*Math.PI); c.fill();
+    c.font = MONO; c.fillStyle = T.ink; fitText(c, 'physical P', px+9, py-8, w);
+    c.fillStyle = T.image; fitText(c, 'perceived P′', ix+9, iy+16, w);
+    const d = Math.hypot(phys[0]-O[0], phys[1]-O[1]), dp = Math.hypot(img[0]-O[0], img[1]-O[1]);
+    heroRead.innerHTML = `<span>physical distance <b>d = ${f2(d)} a</b></span><span>perceived <b>d′ = ${f2(dp)} a</b></span><span>check a·d/|CP| = ${f2(d/Math.sqrt(Math.max(d2,1/d2)))} a</span><span>horizon = 1.00 a</span>`;
+  }
+  const [ox,oy] = S(...O);
+  c.fillStyle = T.moon; c.beginPath(); c.arc(ox,oy,6,0,2*Math.PI); c.fill();
+  c.font = MONO; c.fillStyle = T.ink; c.fillText('you', ox+10, oy-8);
+  c.fillStyle = T.muted; c.fillText('∞ lands here', cx+8, cy+16);
+  c.fillText('PHYSICAL WORLD', 12, 20);
+  c.fillStyle = T.image; c.fillText('PERCEIVED, INSIDE THE BUBBLE', 12, 36);
+}
+function heroPt(e){ const r = hero.getBoundingClientRect(), {R,cx,cy} = heroGeom(r.width,r.height);
+  return [(e.clientX - r.left - cx)/R, (cy - (e.clientY - r.top))/R]; }
+hero.addEventListener('pointermove', e => { probe = heroPt(e); if (reduce) drawHero(performance.now()); });
+hero.addEventListener('pointerdown', e => { probe = heroPt(e); if (reduce) drawHero(performance.now()); });
+hero.addEventListener('pointerleave', () => { probe = null; if (reduce) drawHero(performance.now()); });
+new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(hero);
+function loop(now){ if (heroVisible) drawHero(now); if (fold.vis){ if (fold.play) fold.play(now); drawPanes(now); } requestAnimationFrame(loop); }
+
+/* ---------- small chart helper ---------- */
+function plot(cv, o){
+  const [c,w,h] = fit(cv), T = colors(), L = 44, Rm = 16, Tm = 16, B = 36;
+  const lx = v => Math.log10(v);
+  const xs = x => L + (o.log ? (lx(x)-lx(o.x0))/(lx(o.x1)-lx(o.x0)) : (x-o.x0)/(o.x1-o.x0))*(w-L-Rm);
+  const ys = y => Tm + (1 - (y-o.y0)/(o.y1-o.y0))*(h-Tm-B);
+  c.fillStyle = T.bg; c.fillRect(0,0,w,h);
+  c.font = MONO; c.lineWidth = 1;
+  for (const y of o.yt){ c.strokeStyle = T.line; c.beginPath(); c.moveTo(L,ys(y)); c.lineTo(w-Rm,ys(y)); c.stroke();
+    c.fillStyle = T.muted; c.textAlign = 'right'; c.fillText(o.yf ? o.yf(y) : y, L-6, ys(y)+4); }
+  for (const x of o.xt){ c.fillStyle = T.muted; c.textAlign = 'center'; c.fillText(o.xf ? o.xf(x) : x, xs(x), h-B+16); }
+  c.textAlign = 'right'; c.fillText(o.xl, w-Rm, h-4); c.textAlign = 'left'; c.fillText(o.yl, L, 11);
+  for (const s of o.fns){
+    c.strokeStyle = s.color; c.lineWidth = s.lw || 2; c.setLineDash(s.dash || []); c.beginPath();
+    for (let i = 0; i <= 400; i++){
+      const u = i/400, x = o.log ? 10**(lx(o.x0) + u*(lx(o.x1)-lx(o.x0))) : o.x0 + u*(o.x1-o.x0);
+      const y = Math.min(o.y1, Math.max(o.y0, s.f(x)));
+      i ? c.lineTo(xs(x),ys(y)) : c.moveTo(xs(x),ys(y));
+    }
+    c.stroke(); c.setLineDash([]);
+  }
+  for (const m of o.marks || []){
+    c.fillStyle = m.color; c.beginPath(); c.arc(xs(m.x),ys(m.y),5,0,2*Math.PI); c.fill();
+    c.fillStyle = T.ink; c.textAlign = m.align || 'left'; c.fillText(m.label, xs(m.x) + (m.align === 'right' ? -10 : 10), ys(m.y) + (m.dy ?? -8));
+  }
+  c.textAlign = 'left';
+}
+function drawBubbleCharts(){
+  const T = colors();
+  plot(document.getElementById('chDist'), {x0:0,x1:10,y0:0,y1:1.1,xt:[0,2,4,6,8,10],yt:[0,0.25,0.5,0.75,1],xl:'physical d / a',yl:'perceived d′ / a',
+    fns:[{f:()=>1,color:T.muted,dash:[4,4],lw:1},{f:d=>d/(1+d),color:T.image},{f:d=>d/Math.sqrt(1+d*d),color:T.ink}],
+    marks:[{x:9.6,y:1,color:T.muted,label:'horizon a',align:'right',dy:-8}]});
+  plot(document.getElementById('chAniso'), {x0:0.01,x1:100,y0:1,y1:1.5,log:true,xt:[0.01,0.1,1,10,100],yt:[1,1.1,1.2,1.3,1.4,1.5],xf:x=>x>=1?x:x,xl:'physical d / a (log)',yl:'side ÷ straight out',
+    fns:[{f:d=>(1+d)/Math.sqrt(1+d*d),color:T.image}],
+    marks:[{x:1,y:Math.SQRT2,color:T.moon,label:'√2 at d = a',dy:-10}]});
+}
+
+/* ---------- focus snapshot ---------- */
+const snap = document.getElementById('snap'), snapRead = document.getElementById('snapRead');
+let seed = 7; const rnd = () => { seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; };
+const stars = [];
+for (let i = 0; i < 1400; i++){
+  const u = 2*rnd()-1, ph = 2*Math.PI*rnd(), s = Math.sqrt(1-u*u);
+  const v = [s*Math.cos(ph), u, s*Math.sin(ph)];
+  if (v[1] > -0.02) stars.push({v, r:0.5 + 1.3*rnd()**3});
+}
+const dir = (yaw,pit) => [Math.cos(pit)*Math.sin(yaw), Math.sin(pit), Math.cos(pit)*Math.cos(yaw)];
+const MOON = {yaw:0.45, pit:30*Math.PI/180}, moonV = dir(MOON.yaw, MOON.pit), MOON_R = 8*Math.PI/180;
+let foc = {yaw:-0.25, pit:0.42};
+function drawSnap(){
+  const [c,w,h] = fit(snap), T = colors();
+  c.fillStyle = T.surface; c.fillRect(0,0,w,h);
+  const U = 0.17*Math.min(w,h*1.1), cx = w/2, cy = h/2;
+  const f = dir(foc.yaw, foc.pit);
+  let e1 = [f[2],0,-f[0]]; const n1 = Math.hypot(...e1); e1 = e1.map(x=>x/n1);
+  const e2 = [f[1]*e1[2]-f[2]*e1[1], f[2]*e1[0]-f[0]*e1[2], f[0]*e1[1]-f[1]*e1[0]];
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const proj = v => { const z = dot(v,f), k = 2/(1+z); return [cx + U*k*dot(v,e1), cy - U*k*dot(v,e2), k, z]; };
+  c.font = MONO; c.lineWidth = 1;
+  for (const th of [30,60,90,120]){
+    const rr = U*2*Math.tan(th*Math.PI/360), k = 2/(1+Math.cos(th*Math.PI/180));
+    c.strokeStyle = T.line; c.setLineDash(th === 90 ? [] : [3,5]); c.beginPath(); c.arc(cx,cy,rr,0,2*Math.PI); c.stroke();
+    c.fillStyle = T.muted; c.fillText(`${th}° ×${k.toFixed(2)}`, cx + rr*0.707 + 4, cy - rr*0.707 - 4);
+  }
+  c.setLineDash([]);
+  c.fillStyle = T.ink;
+  for (const s of stars){
+    const [x,y,k,z] = proj(s.v); if (1+z < 0.06) continue;
+    if (x < -40 || x > w+40 || y < -40 || y > h+40) continue;
+    c.globalAlpha = 0.85; c.beginPath(); c.arc(x,y,Math.min(28, s.r*k*0.8),0,2*Math.PI); c.fill();
+  }
+  c.globalAlpha = 1;
+  // horizon (ground line)
+  c.strokeStyle = T.moon; c.lineWidth = 1.5; c.globalAlpha = 0.6; c.beginPath(); let pen = false, last = null;
+  for (let i = 0; i <= 720; i++){
+    const a = i/720*2*Math.PI, [x,y,,z] = proj([Math.sin(a),0,Math.cos(a)]);
+    const ok = 1+z > 0.04 && (!last || Math.hypot(x-last[0],y-last[1]) < w);
+    if (ok){ pen ? c.lineTo(x,y) : c.moveTo(x,y); pen = true; last = [x,y]; } else { pen = false; last = null; }
+  }
+  c.stroke(); c.globalAlpha = 1;
+  // moon
+  const [mx,my,mk,mz] = proj(moonV);
+  if (1+mz > 0.06){
+    c.fillStyle = T.moon; c.beginPath(); c.arc(mx,my,U*MOON_R*mk,0,2*Math.PI); c.fill();
+    c.fillStyle = T.ink; c.fillText('moon', mx + U*MOON_R*mk + 6, my + 4);
+  }
+  // focus
+  c.strokeStyle = T.image; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(cx-12,cy); c.lineTo(cx-4,cy); c.moveTo(cx+4,cy); c.lineTo(cx+12,cy);
+  c.moveTo(cx,cy-12); c.lineTo(cx,cy-4); c.moveTo(cx,cy+4); c.lineTo(cx,cy+12); c.stroke();
+  c.fillStyle = T.image; c.fillText('FOCUS ×1.00', cx+14, cy-14);
+  c.fillStyle = T.muted; c.fillText('moon drawn ~30× its real size so you can see it', 12, h-12);
+  const th = Math.acos(Math.max(-1,Math.min(1,dot(moonV,f))))*180/Math.PI;
+  snapRead.innerHTML = `<span>moon is <b>${th.toFixed(0)}°</b> from focus</span><span>drawn at <b>×${(2/(1+Math.cos(th*Math.PI/180))).toFixed(2)}</b></span><span>focus elevation ${(foc.pit*180/Math.PI).toFixed(0)}°</span>`;
+}
+let drag = null;
+snap.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; snap.setPointerCapture(e.pointerId); });
+snap.addEventListener('pointermove', e => { if (!drag) return;
+  foc.yaw -= (e.clientX - drag[0])*0.004; foc.pit = Math.max(-0.2, Math.min(1.45, foc.pit + (e.clientY - drag[1])*0.004));
+  drag = [e.clientX, e.clientY]; drawSnap(); });
+snap.addEventListener('pointerup', () => drag = null);
+snap.addEventListener('pointercancel', () => drag = null);
+document.getElementById('toMoon').onclick = () => { foc = {...MOON}; drawSnap(); };
+document.getElementById('jump').onclick = () => { foc = {yaw: 2*Math.PI*Math.random(), pit: 0.05 + 1.3*Math.random()}; drawSnap(); };
+
+/* ---------- moon behind the atmosphere ---------- */
+const RE = 6371;
+const sDist = (e,h) => Math.sqrt((RE+h)**2 - (RE*Math.cos(e))**2) - RE*Math.sin(e);
+const dp = (x,a) => a*x/(a+x);
+const M = (e,h,a) => dp(sDist(e,h),a)/dp(h,a);
+const $ = id => document.getElementById(id);
+function drawMoon(){
+  const eDeg = +$('elev').value, k = +$('aoh').value, h = +$('hkm').value, a = k*h, e = eDeg*Math.PI/180;
+  $('elevO').textContent = eDeg + '°'; $('aohO').textContent = k.toFixed(2);
+  const T = colors(), m = M(e,h,a), s = sDist(e,h);
+  // dome diagram (heights exaggerated)
+  const [c,w,H] = fit($('dome'));
+  c.fillStyle = T.bg; c.fillRect(0,0,w,H);
+  const Rp = w*1.6, ox = w*0.2, oy = H*0.82, ccx = ox, ccy = oy + Rp, Ha = H*0.42;
+  c.fillStyle = T.image; c.globalAlpha = 0.14; c.beginPath(); c.arc(ccx,ccy,Rp+Ha,0,2*Math.PI); c.fill(); c.globalAlpha = 1;
+  c.strokeStyle = T.image; c.lineWidth = 1.5; c.beginPath(); c.arc(ccx,ccy,Rp+Ha,0,2*Math.PI); c.stroke();
+  c.fillStyle = T.surface; c.beginPath(); c.arc(ccx,ccy,Rp,0,2*Math.PI); c.fill();
+  c.strokeStyle = T.ink; c.lineWidth = 1.5; c.beginPath(); c.arc(ccx,ccy,Rp,0,2*Math.PI); c.stroke();
+  const ux = Math.cos(e), uy = -Math.sin(e);   // screen direction
+  const bx = ox-ccx, by = oy-ccy, B2 = bx*ux + by*uy, C2 = bx*bx + by*by - (Rp+Ha)**2;
+  const t = -B2 + Math.sqrt(B2*B2 - C2), hx = ox + t*ux, hy = oy + t*uy;
+  c.setLineDash([4,5]); c.strokeStyle = T.muted; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(ox,oy); c.lineTo(ox,oy-Ha); c.stroke();
+  c.beginPath(); c.moveTo(hx,hy); c.lineTo(hx + ux*w, hy + uy*w); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = T.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(ox,oy); c.lineTo(hx,hy); c.stroke();
+  c.fillStyle = T.moon; c.beginPath(); c.arc(hx,hy,7*Math.min(m,5),0,2*Math.PI); c.fill();
+  c.fillStyle = T.ink; c.beginPath(); c.arc(ox,oy,4,0,2*Math.PI); c.fill();
+  c.font = MONO; c.fillStyle = T.ink; c.fillText('you', ox-10, oy+18);
+  c.fillStyle = T.muted; c.fillText(`h = ${h} km`, ox+8, oy-Ha/2);
+  fitText(c, `s(e) = ${s.toFixed(s < 100 ? 1 : 0)} km`, (ox+hx)/2 + 8, (oy+hy)/2 + 18, w);
+  fitText(c, 'the moon itself, far beyond →', hx + 20, Math.max(14, hy - 14), w);
+  c.fillText('heights exaggerated', 12, H-10);
+  c.fillStyle = T.image; c.fillText('sky sphere', 12, 18);
+  // discs
+  const base = 34;
+  for (const [id,val] of [['dZen',1],['dNow',m]]){ const el = $(id); el.style.width = el.style.height = (base*Math.min(val,4.5)).toFixed(1) + 'px'; }
+  $('dNowL').textContent = `at ${eDeg}°`;
+  $('bigM').textContent = '×' + m.toFixed(2);
+  // curve
+  const top = Math.ceil(Math.max(2.2, M(0,h,a)*1.08)*2)/2;
+  plot($('chMoon'), {x0:0,x1:90,y0:1,y1:top,xt:[0,15,30,45,60,75,90],yt:[...Array(Math.round((top-1)/0.5)+1)].map((_,i)=>1+i*0.5),xf:x=>x+'°',yf:y=>'×'+y,xl:'elevation',yl:'perceived size',
+    fns:[{f:x=>2/(1+Math.sin(x*Math.PI/180)),color:T.image,dash:[5,4],lw:1.5},{f:x=>M(x*Math.PI/180,h,a),color:T.moon,lw:2.5}],
+    marks:[{x:eDeg,y:Math.min(top,m),color:T.moon,label:'×'+m.toFixed(2),align:eDeg>60?'right':'left'}]});
+  const flat = (a+h)/(a*Math.sin(e)+h);
+  $('moonRead').innerHTML = `<span>formula (a+h)/(a·sin e+h) = <b>${flat.toFixed(3)}</b></span><span>exact on the curved Earth = <b>${m.toFixed(3)}</b></span><span>without the bubble: horizon <b>${(sDist(0,h)/h).toFixed(0)}×</b></span><span style="color:var(--image)">dashed: 2/(1+sin e), the a = h curve</span>`;
+}
+['elev','aoh','hkm'].forEach(id => $(id).addEventListener('input', drawMoon));
+let riseRaf = 0;
+$('rise').onclick = () => {
+  cancelAnimationFrame(riseRaf);
+  if (reduce){ $('elev').value = 30; drawMoon(); return; }
+  const start = performance.now(), dur = 6000;
+  const step = now => { const u = Math.min(1, (now - start)/dur); $('elev').value = Math.round(90*(1 - Math.cos(Math.PI*u))/2); drawMoon(); if (u < 1) riseRaf = requestAnimationFrame(step); };
+  riseRaf = requestAnimationFrame(step);
+};
+
+/* ---------- one move, two bubbles: both panes fold together, r -> r^(1-2t) ---------- */
+const fold = {t: 0, play: null, auto: false, vis: false};
+const foldIn = $('fold'), foldO = $('foldO'), foldStage = $('foldStage');
+const FSTAGES = [[0.12,'The physical world'],[0.42,'Folding toward the mirror'],[0.58,'The mirror moment: everything lies flat on the shell'],[0.88,'Crossing inside'],[1.01,'Inverted: the farthest things sit at the centre']];
+function setFold(v){ fold.t = v; foldIn.value = v; foldO.textContent = Math.round(v*100) + '%'; foldStage.textContent = FSTAGES.find(s => v < s[0])[1]; }
+foldIn.addEventListener('input', () => { fold.play = null; setFold(+foldIn.value); drawPanes(performance.now()); });
+function playFold(){ if (reduce){ setFold(1); drawPanes(performance.now()); return; } const start = performance.now(), dur = reduce ? 1 : 12000; setFold(0);
+  fold.play = now => { const u = Math.min(1, (now - start)/dur), e = u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2; setFold(e); if (u >= 1) fold.play = null; }; }
+$('foldPlay').onclick = playFold;
+const mf = (r, t) => Math.pow(r, 1 - 2*t);                 // radius after folding (a = 1)
+const ease = x => x*x*(3 - 2*x);
+let fseed = 11; const frnd = () => { fseed = (fseed*1664525 + 1013904223) >>> 0; return fseed/4294967296; };
+const FSTARS = Array.from({length: 260}, () => ({a: frnd()*2*Math.PI, r: 2.15 + 0.38*frnd(), s: 0.5 + 1.2*frnd()**2, p: frnd()*6.28}));
+const YSTARS = Array.from({length: 140}, () => ({a: -1.25 + 2.5*frnd(), r: 2.3 + 0.25*frnd(), s: 0.5 + 1.1*frnd()**2, p: frnd()*6.28}));
+function spaceBg(c, w, h, cx, cy){
+  const g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h)/1.6);
+  g.addColorStop(0, '#111a33'); g.addColorStop(1, '#04060d'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+}
+function glow(c, x, y, r, col, a){ const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace('A', a)); g.addColorStop(1, col.replace('A', 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 2*Math.PI); c.fill(); }
+
+function drawEarthPane(now){
+  const cv = $('paneEarth'), [c, w, h] = fit(cv), t = fold.t, cx = w/2, cy = h/2, R = Math.min(w, h)*0.19*(1 + 1.1*ease(t));
+  const P = (r, a) => [cx + Math.cos(a)*mf(r, t)*R, cy - Math.sin(a)*mf(r, t)*R];
+  const sec = reduce ? 10 : (now - t0)/1000, inside = ease(Math.min(1, Math.max(0, (t - 0.35)/0.3)));
+  spaceBg(c, w, h, cx, cy);
+  // outside the shell turns to rock as the cosmos leaves it
+  if (inside > 0){ c.save(); c.globalAlpha = inside; const g = c.createRadialGradient(cx, cy, R, cx, cy, Math.max(w, h)*0.7);
+    g.addColorStop(0, '#3a2a1e'); g.addColorStop(0.25, '#21170f'); g.addColorStop(1, '#0b0805'); c.fillStyle = g;
+    c.beginPath(); c.rect(0, 0, w, h); c.arc(cx, cy, R, 0, 2*Math.PI); c.fill('evenodd'); c.restore(); }
+  // planet interior: land/ocean at first, the inside sky at the end
+  const pg = c.createRadialGradient(cx - R*0.35, cy - R*0.35, R*0.1, cx, cy, R);
+  pg.addColorStop(0, '#3f8fc0'); pg.addColorStop(0.55, '#1e5b8c'); pg.addColorStop(1, '#0d2f55');
+  c.fillStyle = pg; c.beginPath(); c.arc(cx, cy, R, 0, 2*Math.PI); c.fill();
+  c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 2*Math.PI); c.clip();
+  c.globalAlpha = 1 - inside; c.fillStyle = '#4f8a4a';
+  for (const [ox, oy, rr] of [[-0.35, 0.25, 0.42], [0.4, -0.2, 0.35], [0.05, -0.62, 0.3], [-0.5, -0.45, 0.22], [0.55, 0.5, 0.2]]){ c.beginPath(); c.ellipse(cx + ox*R, cy + oy*R, rr*R, rr*R*0.7, ox*2, 0, 2*Math.PI); c.fill(); }
+  c.globalAlpha = inside; const sg = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+  sg.addColorStop(0, '#1a2550'); sg.addColorStop(0.75, '#2c4f8f'); sg.addColorStop(1, '#6fa0d8'); c.fillStyle = sg; c.fillRect(cx - R, cy - R, 2*R, 2*R);
+  c.restore(); c.globalAlpha = 1;
+  // air: a glow just outside the ground, folded to just inside it
+  const ar = mf(1.07, t)*R; c.strokeStyle = 'rgba(120,170,255,.35)'; c.lineWidth = Math.max(2, R*0.05); c.beginPath(); c.arc(cx, cy, ar, 0, 2*Math.PI); c.stroke();
+  c.strokeStyle = '#cfd8ea'; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R, 0, 2*Math.PI); c.stroke();
+  // stars
+  for (const s of FSTARS){ const [x, y] = P(s.r, s.a); c.globalAlpha = 0.55 + 0.45*Math.sin(sec*1.3 + s.p); c.fillStyle = '#c9d4ff'; c.beginPath(); c.arc(x, y, s.s*(1 - 0.35*t), 0, 2*Math.PI); c.fill(); }
+  c.globalAlpha = 1;
+  // sun, moon (slow: one sun lap per minute)
+  const sa = sec*2*Math.PI/60 + 0.6, ma = -sec*2*Math.PI/95 + 2.4;
+  const [sx, sy] = P(2.0, sa), [mx, my] = P(1.6, ma);
+  // sunbeams to the people facing the sun, folded point by point
+  c.strokeStyle = 'rgba(255,210,122,.55)'; c.lineWidth = 1.2;
+  for (let k = 0; k < 12; k++){
+    const pa = k*Math.PI/6; if (Math.cos(pa - sa) < 0.55) continue;
+    const ax = Math.cos(pa), ay = Math.sin(pa), bx = 2*Math.cos(sa), by = 2*Math.sin(sa);
+    c.beginPath();
+    for (let i = 0; i <= 50; i++){ const u = i/50, x = ax + (bx - ax)*u, y = ay + (by - ay)*u, r = Math.hypot(x, y), f = mf(r, t)/r;
+      const X = cx + x*f*R, Y = cy - y*f*R; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+    c.stroke();
+  }
+  glow(c, sx, sy, R*0.5*mf(2, t)/2 + 10, 'rgba(255,200,90,A)', 0.55);
+  c.fillStyle = '#ffe2a0'; c.beginPath(); c.arc(sx, sy, Math.max(3, R*0.11*mf(2, t)/2), 0, 2*Math.PI); c.fill();
+  c.fillStyle = '#c9ccd4'; c.beginPath(); c.arc(mx, my, Math.max(2.5, R*0.06*mf(1.6, t)/1.6), 0, 2*Math.PI); c.fill();
+  // people: feet on the shell, head folds from outside to inside
+  c.strokeStyle = '#F0C04A'; c.fillStyle = '#F0C04A'; c.lineWidth = 2;
+  for (let k = 0; k < 12; k++){ const a = k*Math.PI/6 + Math.PI/12, [fx, fy] = P(1, a), [hx, hy] = P(1.12, a);
+    c.beginPath(); c.moveTo(fx, fy); c.lineTo(hx, hy); c.stroke(); c.beginPath(); c.arc(hx, hy, 3, 0, 2*Math.PI); c.fill(); }
+}
+
+/* icons drawn in local units (about 1 = 18px); local +y is "up", away from the bubble */
+const ICONS = {
+  flower: c => { c.strokeStyle = '#6fbf73'; c.lineWidth = 0.12; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 0.9); c.stroke();
+    c.fillStyle = '#ff8fb1'; for (let i = 0; i < 5; i++){ const a = i*1.2566; c.beginPath(); c.arc(Math.cos(a)*0.22, 1 + Math.sin(a)*0.22, 0.17, 0, 7); c.fill(); }
+    c.fillStyle = '#ffd36b'; c.beginPath(); c.arc(0, 1, 0.13, 0, 7); c.fill(); },
+  friend: c => { c.fillStyle = '#8fb8ff'; c.beginPath(); c.moveTo(-0.32, 0); c.lineTo(-0.28, 0.75); c.quadraticCurveTo(0, 0.95, 0.28, 0.75); c.lineTo(0.32, 0); c.closePath(); c.fill();
+    c.beginPath(); c.arc(0, 1.15, 0.24, 0, 7); c.fill(); },
+  tree: c => { c.fillStyle = '#7a5235'; c.fillRect(-0.09, 0, 0.18, 0.5); c.fillStyle = '#3f9a5a';
+    c.beginPath(); c.moveTo(-0.55, 0.4); c.lineTo(0, 1.7); c.lineTo(0.55, 0.4); c.closePath(); c.fill(); },
+  house: c => { c.fillStyle = '#e9d8b8'; c.fillRect(-0.5, 0, 1, 0.75); c.fillStyle = '#c4553f';
+    c.beginPath(); c.moveTo(-0.62, 0.72); c.lineTo(0, 1.25); c.lineTo(0.62, 0.72); c.closePath(); c.fill();
+    c.fillStyle = '#ffd36b'; c.fillRect(-0.3, 0.28, 0.22, 0.22); },
+  hill: c => { c.fillStyle = '#5f7fa8'; c.beginPath(); c.moveTo(-1.3, 0); c.lineTo(-0.2, 1.4); c.lineTo(0.35, 0.8); c.lineTo(0.7, 1.05); c.lineTo(1.4, 0); c.closePath(); c.fill();
+    c.fillStyle = '#eef3fb'; c.beginPath(); c.moveTo(-0.45, 1.08); c.lineTo(-0.2, 1.4); c.lineTo(0.05, 1.08); c.closePath(); c.fill(); },
+  moon: c => { c.fillStyle = '#F0C04A'; c.beginPath(); c.arc(0, 0.6, 0.6, 0, 7); c.fill(); c.fillStyle = 'rgba(160,110,20,.45)';
+    c.beginPath(); c.arc(-0.18, 0.75, 0.13, 0, 7); c.arc(0.2, 0.45, 0.09, 0, 7); c.fill(); }
+};
+const YOU = [
+  {k: 'flower', name: 'A flower at arm\'s length', d: 0.6, r: 1.1, a: 0.62, col: '#ff8fb1'},
+  {k: 'friend', name: 'A friend across the room', d: 4, r: 1.32, a: -0.55, col: '#8fb8ff'},
+  {k: 'tree', name: 'A tree down the street', d: 40, r: 1.55, a: 0.18, col: '#3f9a5a'},
+  {k: 'house', name: 'A house across the field', d: 300, r: 1.75, a: -0.95, col: '#c4553f'},
+  {k: 'hill', name: 'A hill on the horizon', d: 3000, r: 1.95, a: 0.95, col: '#5f7fa8'},
+  {k: 'moon', name: 'The Moon', d: 3.844e8, r: 2.15, a: -0.25, col: '#F0C04A'}
+];
+function drawYouPane(now){
+  const cv = $('paneYou'), [c, w, h] = fit(cv), t = fold.t, R = Math.min(w, h*1.15)*0.21*(1 + 0.72*ease(t)), cx = w/2, cy = h*(0.58 - 0.08*ease(t));
+  const sec = reduce ? 10 : (now - t0)/1000, inside = ease(Math.min(1, Math.max(0, (t - 0.35)/0.3)));
+  spaceBg(c, w, h, cx, cy);
+  // bubble: a soft lens; once the world is inside, it fills with a perceived sky
+  glow(c, cx, cy, R*1.5, 'rgba(142,162,255,A)', 0.18);
+  const bg = c.createRadialGradient(cx, cy - R*0.2, R*0.05, cx, cy, R);
+  bg.addColorStop(0, `rgba(${L2(20, 255, inside)},${L2(28, 214, inside)},${L2(60, 140, inside)},${0.25 + 0.5*inside})`);
+  bg.addColorStop(0.55, `rgba(40,70,140,${0.35 + 0.3*inside})`); bg.addColorStop(1, 'rgba(90,130,220,.55)');
+  c.fillStyle = bg; c.beginPath(); c.arc(cx, cy, R, 0, 2*Math.PI); c.fill();
+  c.strokeStyle = 'rgba(200,214,255,.85)'; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R, 0, 2*Math.PI); c.stroke();
+  // stars over the upper sky
+  for (const s of YSTARS){ const ang = Math.PI/2 + s.a, rr = mf(s.r, t)*R, x = cx + Math.cos(ang)*rr, y = cy - Math.sin(ang)*rr;
+    c.globalAlpha = 0.5 + 0.5*Math.sin(sec*1.2 + s.p); c.fillStyle = '#d6deff'; c.beginPath(); c.arc(x, y, s.s*(1 - 0.4*t), 0, 2*Math.PI); c.fill(); }
+  c.globalAlpha = 1;
+  // things: each slides along its line through the centre and turns over as it crosses the mirror
+  const flip = Math.cos(Math.PI*t);
+  for (const o of YOU){
+    const ang = Math.PI/2 + o.a, rr = mf(o.r, t)*R, x = cx + Math.cos(ang)*rr, y = cy - Math.sin(ang)*rr;
+    const s = 23*Math.max(0.5, Math.pow(o.r, -2*t))*Math.min(1, R/110 + 0.35);
+    c.save(); c.translate(x, y); c.rotate(-(ang - Math.PI/2)); c.scale(s, -s*flip); ICONS[o.k](c); c.restore();
+  }
+  // you, on the surface
+  const yx = cx, yy = cy - R;
+  glow(c, yx, yy, 16, 'rgba(240,192,74,A)', 0.6);
+  c.fillStyle = '#F0C04A'; c.beginPath(); c.arc(yx, yy, 5, 0, 2*Math.PI); c.fill();
+  // centre marker
+  c.strokeStyle = 'rgba(214,222,255,.5)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, 3, 0, 2*Math.PI); c.stroke();
+}
+const L2 = (a, b, u) => Math.round(a + (b - a)*u);
+function youLegend(){
+  const a = 10 ** +$('youA').value; $('youAO').textContent = fmtLen(a);
+  $('youLegend').innerHTML = '<li><i style="background:#F0C04A"></i>You stay on the surface. The mirror never moves you</li>' +
+    YOU.map(o => `<li><i style="background:${o.col}"></i>${o.name}: ${fmtLen(o.d)} away is perceived at <b>${fmtLen(a*o.d/(a + o.d))}</b></li>`).join('') +
+    `<li><i style="background:#d6deff"></i>Every star: perceived at exactly <b>${fmtLen(a)}</b>, the centre</li>`;
+}
+const fmtLen = m => m >= 1e6 ? (m/1000).toLocaleString('en-US', {maximumFractionDigits: 0}) + ' km' : m >= 1000 ? (m/1000).toFixed(m >= 1e4 ? 0 : 1) + ' km' : m >= 10 ? m.toFixed(m >= 100 ? 0 : 1) + ' m' : m >= 1 ? m.toFixed(2) + ' m' : (m*100).toFixed(0) + ' cm';
+$('youA').addEventListener('input', youLegend);
+function drawPanes(now){ drawEarthPane(now); drawYouPane(now); }
+new IntersectionObserver(es => { fold.vis = es[0].isIntersecting;
+  if (fold.vis && !fold.auto){ fold.auto = true; if (reduce){ setFold(1); drawPanes(performance.now()); } else setTimeout(() => { if (fold.t === 0 && !fold.play) playFold(); }, 700); } }, {threshold: 0.3}).observe($('paneEarth'));
+youLegend(); setFold(0);
+
+/* ---------- boot + theme/resize ---------- */
+function drawAll(){ drawBubbleCharts(); drawSnap(); drawMoon(); drawPanes(performance.now()); if (reduce) drawHero(performance.now()); }
+drawAll();
+if (!reduce) requestAnimationFrame(loop);
+let rz; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(drawAll); }).observe(document.body);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+})();
+</script>
+<script>
+/* ---------- 3D Geocosmos: every object follows r -> r^(1-2t); t = 1 is a^2/r (a = 1) ---------- */
+(() => {
+const cv = document.getElementById('geo3d');
+if (!window.THREE || !THREE.OrbitControls || !cv) return;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070f);
+const camera = new THREE.PerspectiveCamera(48, 1, 0.001, 400);
+camera.position.set(2.2, 1.15, 2.5);
+const controls = new THREE.OrbitControls(camera, cv);
+Object.assign(controls, {enableDamping: true, dampingFactor: 0.06, enablePan: false, enableZoom: false, autoRotate: !reduce, autoRotateSpeed: 0.3, rotateSpeed: 0.5});
+
+/* procedural planet */
+const hash = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
+  h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0)/4294967296; };
+const sm = t => t*t*(3 - 2*t), L = (a, b, t) => a + (b - a)*t;
+function noise(x, y, z){
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = sm(x - xi), v = sm(y - yi), w = sm(z - zi);
+  const H = (i, j, k) => hash(xi + i, yi + j, zi + k);
+  return L(L(L(H(0,0,0), H(1,0,0), u), L(H(0,1,0), H(1,1,0), u), v), L(L(H(0,0,1), H(1,0,1), u), L(H(0,1,1), H(1,1,1), u), v), w);
+}
+function fbm(x, y, z, o = 5){ let s = 0, a = 0.5, f = 1, n = 0; for (let i = 0; i < o; i++){ s += a*noise(x*f, y*f, z*f); n += a; a *= 0.5; f *= 2.03; } return s/n; }
+function sphereTex(W, H, fn){
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), im = g.createImageData(W, H);
+  for (let j = 0; j < H; j++){ const lat = (0.5 - (j + 0.5)/H)*Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+    for (let i = 0; i < W; i++){ const lon = (i + 0.5)/W*2*Math.PI, px = fn(cl*Math.cos(lon), sl, cl*Math.sin(lon), lat), k = 4*(j*W + i);
+      im.data[k] = px[0]; im.data[k+1] = px[1]; im.data[k+2] = px[2]; im.data[k+3] = px[3]; } }
+  g.putImageData(im, 0, 0); return new THREE.CanvasTexture(c);
+}
+const landTex = sphereTex(1024, 512, (x, y, z, lat) => {
+  const n = fbm(x*1.6 + 7.1, y*1.6 + 2.3, z*1.6), d = fbm(x*7, y*7, z*7, 3);
+  if (Math.abs(lat) > 1.34 + 0.2*(d - 0.5)) return [226, 234, 242, 255];
+  if (n < 0.5){ const s = Math.min(1, (0.5 - n)*7); return [L(40, 9, s), L(110, 30, s), L(150, 80, s), 255]; }
+  const e = Math.min(1, (n - 0.5)*6), dry = Math.min(1, Math.max(0, (d - 0.45)*2.5));
+  return [L(L(52, 150, dry), 120, e*e), L(L(104, 128, dry), 112, e*e), L(L(48, 80, dry), 100, e*e), 255];
+});
+const cloudTex = sphereTex(512, 256, (x, y, z) => { const c = fbm(x*3 + 11, y*5, z*3, 5); return [255, 255, 255, Math.max(0, Math.min(255, (c - 0.53)*900))]; });
+landTex.anisotropy = 4;
+
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 5);
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshStandardMaterial({map: landTex, side: THREE.DoubleSide, roughness: 0.95, metalness: 0, clippingPlanes: [clip]}));
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({map: cloudTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: [clip]}));
+const atmos = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshBasicMaterial({color: 0x6fa8ff, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: [clip]}));
+scene.add(earth, clouds, atmos);
+
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(0.25, 'rgba(255,200,90,.55)'); gr.addColorStop(1, 'rgba(255,170,40,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const sun = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshBasicMaterial({color: 0xffe2a0}));
+const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true}));
+const sunLight = new THREE.PointLight(0xfff0d8, 1.35, 0, 0);
+const moon = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshStandardMaterial({color: 0xc9ccd4, roughness: 1, emissive: 0x3a3f4a}));
+scene.add(sun, sunGlow, sunLight, moon, new THREE.AmbientLight(0x8090b0, 0.4));
+
+/* stars */
+const NS = 5000, starBase = new Float32Array(NS*3), starPos = new Float32Array(NS*3), starCol = new Float32Array(NS*3);
+for (let i = 0; i < NS; i++){
+  const u = 2*Math.random() - 1, ph = 2*Math.PI*Math.random(), s = Math.sqrt(1 - u*u), r = 4.5 + 16*Math.random()**0.7;
+  starBase.set([r*s*Math.cos(ph), r*u, r*s*Math.sin(ph)], 3*i);
+  const warm = Math.random(); starCol.set([0.75 + 0.25*warm, 0.8 + 0.15*Math.random(), 1 - 0.3*warm], 3*i);
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+const starMat = new THREE.PointsMaterial({size: 1.7, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false});
+scene.add(new THREE.Points(starGeo, starMat));
+
+/* people: a stick from the ground to head height, head ball */
+const people = [];
+const gold = new THREE.LineBasicMaterial({color: 0xf0c04a});
+for (let i = 0; i < 14; i++){
+  const y = 1 - 2*(i + 0.5)/14, rr = Math.sqrt(1 - y*y), ph = i*2.39996;
+  const dir = new THREE.Vector3(rr*Math.cos(ph), y, rr*Math.sin(ph));
+  const g = new THREE.BufferGeometry().setFromPoints([dir.clone(), dir.clone()]);
+  const line = new THREE.Line(g, gold), head = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 8), new THREE.MeshBasicMaterial({color: 0xf0c04a}));
+  scene.add(line, head); people.push({dir, line, head});
+}
+
+/* light rays: straight physical segments from the ground to the Sun, inverted point by point */
+const NR = 7, RP = 140, rays = [];
+for (let k = 0; k < NR; k++){
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(RP*3), 3));
+  const l = new THREE.Line(g, new THREE.LineBasicMaterial({color: 0xffd27a, transparent: true, opacity: 0.7})); scene.add(l); rays.push(l);
+}
+
+const morphV = (v, t, out) => { const r = v.length(); return out.copy(v).multiplyScalar(Math.pow(r, -2*t)); };
+const SUN_R = 6, SUN_SIZE = 0.38, MOON_R = 2.5, MOON_SIZE = 0.12, HEAD = 1.09;
+const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), P = new THREE.Vector3(), Q = new THREE.Vector3();
+let t = 0, playing = null, mode = 'out', visible = false, autoplayed = false;
+const slider = document.getElementById('morph'), out = document.getElementById('morphO');
+const title = document.getElementById('stageTitle'), sub = document.getElementById('stageSub');
+const STAGES = [
+  [0.12, 'The physical cosmos', 'Stars, Sun and Moon outside. People stand on the outer surface.'],
+  [0.42, 'Folding in', 'Everything slides along its own line through the centre.'],
+  [0.58, 'The mirror moment', 'At t = ½ the whole cosmos lies flat on the shell, people included.'],
+  [0.88, 'Pouring inside', 'The sky crosses the mirror. Heads turn toward the centre.'],
+  [1.01, 'The Geocosmos', 'Every star in a small ball at the centre. Sunlight bends into arcs. You live on the inside.']
+];
+function setT(v){ t = v; slider.value = v; out.textContent = Math.round(v*100) + '%';
+  const s = STAGES.find(s => v < s[0]); title.textContent = s[1]; sub.textContent = s[2]; }
+slider.addEventListener('input', () => { playing = null; setT(+slider.value); });
+function play(to){ const from = t, start = performance.now(), dur = reduce ? 1 : 11000*Math.abs(to - from) + 1;
+  playing = now => { const u = Math.min(1, (now - start)/dur), e = u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2; setT(from + (to - from)*e); if (u >= 1) playing = null; }; }
+document.getElementById('playInv').onclick = () => { setT(0); play(1); };
+const camOut = document.getElementById('camOut'), camIn = document.getElementById('camIn');
+function setMode(m){ mode = m; camOut.setAttribute('aria-pressed', m === 'out'); camIn.setAttribute('aria-pressed', m === 'in'); camera.position.setLength(m === 'in' ? 0.9 : 3.3); if (m === 'in' && t < 0.99) play(1); }
+camOut.onclick = () => setMode('out'); camIn.onclick = () => setMode('in');
+new IntersectionObserver(es => { visible = es[0].isIntersecting;
+  if (visible && !autoplayed){ autoplayed = true; if (reduce) setT(1); else setTimeout(() => { if (t === 0 && !playing) play(1); }, 900); } }, {threshold: 0.35}).observe(cv);
+
+const t0 = performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  if (!visible) return;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w*renderer.getPixelRatio()) || cv.height !== Math.round(h*renderer.getPixelRatio())){ renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  if (playing) playing(now);
+  const sec = reduce ? 20 : (now - t0)/1000;
+
+  // camera distance eases toward the chosen view
+  const want = mode === 'in' ? 0.9 : 3.3*Math.max(1, 1.15/camera.aspect), len = camera.position.length();
+  camera.position.multiplyScalar(1 + (want/len - 1)*0.05);
+  const fov = mode === 'in' ? 78 : 48; if (Math.abs(camera.fov - fov) > 0.05){ camera.fov += (fov - camera.fov)*0.08; camera.updateProjectionMatrix(); }
+  // the shell opens toward the camera as the cosmos pours in (outside view only)
+  const open = mode === 'out' ? Math.min(1, Math.max(0, (t - 0.3)/0.3)) : 0;
+  clip.normal.copy(camera.position).normalize().negate();
+  clip.constant = L(5, 0.28, open*open*(3 - 2*open));
+
+  // stars
+  for (let i = 0; i < NS; i++){ tmp.fromArray(starBase, 3*i); morphV(tmp, t, tmp2); tmp2.toArray(starPos, 3*i); }
+  starGeo.attributes.position.needsUpdate = true;
+  starMat.opacity = L(0.95, 0.42, t); starMat.size = L(1.8, 1.25, t);
+  // sun and moon (slow: one sun circuit per 2 minutes)
+  const sa = sec*2*Math.PI/120, ma = -sec*2*Math.PI/190 + 1.7;
+  P.set(Math.cos(sa)*SUN_R, Math.sin(sa)*SUN_R*0.35, Math.sin(sa)*SUN_R*0.94);
+  morphV(P, t, tmp); const sunScale = Math.pow(SUN_R, -2*t);
+  sun.position.copy(tmp); sun.scale.setScalar(SUN_SIZE*sunScale); sunLight.position.copy(tmp);
+  sunGlow.position.copy(tmp); sunGlow.scale.setScalar(Math.max(0.09, 3.2*SUN_SIZE*sunScale));
+  Q.set(Math.cos(ma)*MOON_R, Math.sin(ma*0.7)*0.5, Math.sin(ma)*MOON_R);
+  morphV(Q, t, tmp); moon.position.copy(tmp); moon.scale.setScalar(Math.max(0.006, MOON_SIZE*Math.pow(MOON_R, -2*t)));
+  // clouds and air: shells just above the ground, inverted to just below it
+  clouds.scale.setScalar(Math.pow(1.012, 1 - 2*t)); atmos.scale.setScalar(Math.pow(1.045, 1 - 2*t));
+  clouds.rotation.y = sec*0.01;
+  // people
+  for (const p of people){
+    const hr = Math.pow(HEAD, 1 - 2*t), pos = p.line.geometry.attributes.position;
+    pos.setXYZ(1, p.dir.x*hr, p.dir.y*hr, p.dir.z*hr); pos.needsUpdate = true;
+    p.head.position.copy(p.dir).multiplyScalar(hr);
+  }
+  // rays from ground points facing the sun
+  const sdir = P.clone().normalize(), e1 = new THREE.Vector3(0, 1, 0).cross(sdir).normalize(), e2 = sdir.clone().cross(e1);
+  rays.forEach((l, k) => {
+    const b = 2*Math.PI*k/NR, beta = 0.95;
+    const G = sdir.clone().multiplyScalar(Math.cos(beta)).add(e1.clone().multiplyScalar(Math.sin(beta)*Math.cos(b))).add(e2.clone().multiplyScalar(Math.sin(beta)*Math.sin(b)));
+    const arr = l.geometry.attributes.position;
+    for (let i = 0; i < RP; i++){ tmp.copy(G).lerp(P, i/(RP - 1)); morphV(tmp, t, tmp2); arr.setXYZ(i, tmp2.x, tmp2.y, tmp2.z); }
+    arr.needsUpdate = true;
+  });
+  controls.update();
+  renderer.render(scene, camera);
+}
+setT(0);
+requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,76 @@
+RESULTS: Bell weight from his scaled-perception law (follow-up, 11-27-2026)
+Files (this folder):
+  PREREGISTRATION_bell-scaled-perception_v1.0_11-27-2026.txt   written before computing; addendum for his
+                                                               two mid-run statements
+  bell_scaled_perception_v1.0_11-27-2026.py (+ _results.txt)   computation, about 20 s
+  BellScaledPerception_v1.0_11-27-2026.lean (+ _axioms_ .txt)  Lean, no sorry, no native_decide,
+                                                               every theorem [propext, Classical.choice, Quot.sound]
+
+SCALE LAW USED (his pair mirror, PIT whitepaper v2.2 line 129, D6):
+  "The pair mirror ratio is F_AB(X) = |XA|^2/|XB|^2. The shared mirror M_AB is the circle F_AB = 1"
+  with Thm 23.3 (line 690): "F_A*F_B = 1 at every point, so ln F_A + ln F_B = 0 identically."
+Mapping (his 11-27 words): one observer at the hinge; one operator seen at the past end +u/2 and the
+future end -u/2 of the 1 lss leg; the now point X = D(cos l, sin l). Weight of the now = perceived
+past/future asymmetry |F - 1|/(F + 1) = |tanh(ln F / 2)| (distance from his shared mirror).
+
+RESULT 1 (P1): weight = (2D/(2D^2 + 1/2)) |cos(a - l)| EXACTLY, for every D > 0. Reason:
+  |XA|^2 = D^2 + 1/4 - D cos(a - l), |XB|^2 = D^2 + 1/4 + D cos(a - l); difference 2D cos, sum fixed.
+  So it REDUCES to the R3 projection weight; the free scale D cancels. D = 1/2, sqrt3/2, 1, pi/2, 1e6:
+  max|E + cos(a - b)| = 0.000000, marginals 0.000000, CHSH(std) = -2.828427, max |CHSH| on the 5-degree
+  grid = 2.828427 (does not exceed). Sphere: E = -a.b exactly (D = sqrt3/2, 1).
+  Lean: w_eq_proj, w_eq_F, corr_eq (E = -cos(a - b) for every D > 0), marginalA, marginalB (no
+  signalling, both marginals 0), chsh_eq (= -2 sqrt2 for every D > 0).
+  Honesty: P1's closed form was seen in one line of algebra while drafting the mapping (noted in the
+  prereg); the other readings were blind.
+
+OTHER READINGS OF "perceived size" (all D listed in results file):
+  P2 bigger image's share: max|CHSH| 2.22 to 2.32, no.   P3 the ratio itself: 2.67 to 3.23, no.
+  P4 ONL:105 vergence law s(phi; D) (re-derived exactly: 1, 0.9270, 0.8219 ... at 0, 30, 45 deg for
+     D = sqrt3/2): D = 1/2 gives 2.000 (s = 1 flat), sqrt3/2 2.646, 1 2.697, pi/2 2.778; tends to cos
+     only as D -> infinity (limit, not at any of his finite scales). So the eye-vergence law reaches
+     the singlet only in the far limit; his pair mirror gives it at every scale.
+  P1s both legs multiplied: 3.519 (beyond Tsirelson), as R3s before.
+
+PRODUCT-1 CHECK: F_AB * F_BA = 1 to 2.2e-16 and ln F_AB + ln F_BA = 0 (Lean F_mul_swap), the Thm 23.3
+  form. The normalised shares S_past*S_future are NOT fixed (range 0.08 to 0.19). The vergence law has
+  no product-1 (the future image behind the eyes' line gets no reading).
+
+HIS FACINGS (added mid-run; everything above was already computed when they arrived; in it B's
+  minus sign had been put in by hand). His words: "f/p is -1. p/f is 1". Station A reads ln(past/future
+  size), station B reads ln(future/past size) = minus the same reading. Outcome = sign of the reading,
+  weight |tanh(R/2)|. No hand sign:
+    A p/f, B f/p:   max|E + cos| = 0.000000, CHSH -2.828427   (the singlet)
+    both p/f:       E = +cos(a - b) exactly (copy, not singlet)
+    both f/p:       E = +cos(a - b) exactly
+  Lean: A_from_pf, B_from_fp (B's outcome IS the f/p reading's sign, off the zero-measure set
+  cos(b - l) = 0), fp_eq_neg_pf. So the singlet's minus sign is his f/p = -1 facing.
+
+GENERIC CHECK (asymmetry form with other size laws, D = sqrt3/2, 1, pi/2):
+  r^-2 (his): exact at every D.  r^-1: 2.87 to 2.96 (beyond Tsirelson).  r^-3: 2.68 to 2.76.
+  r^-4: 2.56 to 2.69.  exp(-r): 2.81 to 2.86, max|E+cos| 0.004 to 0.009.  Unnormalised r^-2
+  difference: 3.26 to 3.38. Only the squared-distance ratio (his F) is exact, and at every scale.
+  As before, Lean settingModel shows any table can be reached by SOME setting-dependent model, so the
+  specific content is: his F, read past vs future, gives this one weight with no parameter.
+
+PRIOR ART (fetched 11-27-2026)
+  Degorre, Laplante, Roland, PRA 72, 062314 (2005), arXiv quant-ph/0507120, Theorem 4: "let the
+  random variable depend on one of the inputs", density |a.lambda|/2pi on the sphere, outputs
+  -sgn(a.lambda), sgn(b.lambda), giving E = -a.b; they call it "a slight extension of a result by
+  Feldmann". This is the SAME MATHEMATICS as R3 / P1-3D (the weight and the outcomes). What is not
+  in it: deriving the weight from a pair-mirror ratio of past and future images, the scale D
+  cancelling, and the f/p facing as the minus sign.
+  Hall, PRL 105, 250404 (2010), arXiv 1007.5518: a different deterministic, no-signalling model
+  (A = sign x.lambda, B = -sign y.lambda, a piecewise density, Eq. 8) reproducing the singlet exactly
+  with "a fraction of just 14% of measurement independence" given up (F = (4 - sqrt2)/3). Hall, PRA 84,
+  022102 (2011), arXiv 1102.4467: "only 1/15 of one bit" of setting/variable correlation needed.
+  The |a.lambda| model is not Hall's; it uses more measurement dependence than his optimum.
+  (Parts of the 1102.4467 and quant-ph/0507120 bodies came from a summary of truncated HTML; the
+  quotes above are from the abstracts and Theorem 4 text.)
+
+QUESTIONS FOR HIM
+  Q1. "both 1 but different 1s": is p/f = 1 the FACING of the reading (used, gives the singlet), or
+      its VALUE (F = 1 holds only on the shared mirror, where the weight is 0)?
+  Q2. Why does station A's leg (not B's, not both) set the weight? One operator, one observer fits
+      one leg; both legs give 3.52, beyond quantum.
+  Q3. The weight "knows" A's setting (measurement dependence, as in Degorre et al.). Is the now that
+      the pair defines not a moment before the setting choice?
