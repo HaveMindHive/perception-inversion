@@ -1,0 +1,59 @@
+L1 s(phi; sqrt3/2) at 0,30,45,52,55,57,60,75 deg: 1.0000 0.9270 0.8219 0.7502 0.7141 0.6880 0.6458 0.3705
+L1 large-D limit: s(phi; 1e6) - cos(phi) at 30, 60 deg: 1.05e-04 1.20e-04
+
+P1  L2 asymmetry |F-1|/(F+1) (one leg, station A)
+  D=1/2                                  max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  D=sqrt3/2                              max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  D=1                                    max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  D=pi/2                                 max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  D=inf(1e6)                             max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=1.06e-09 REPRODUCES
+P2  L2 bigger image's share max(F,1/F)/(1+max(F,1/F))
+  D=1/2                                  max|E+cos|=0.128612 max|marg|=0.000000 CHSH(std)=-2.322245 max|CHSH|=2.322245 |w-|cos||=5.00e-01 no
+  D=sqrt3/2                              max|E+cos|=0.135683 max|marg|=0.000000 CHSH(std)=-2.294416 max|CHSH|=2.294416 |w-|cos||=5.36e-01 no
+  D=1                                    max|E+cos|=0.139462 max|marg|=0.000000 CHSH(std)=-2.279544 max|CHSH|=2.279544 |w-|cos||=5.56e-01 no
+  D=pi/2                                 max|E+cos|=0.153866 max|marg|=0.000000 CHSH(std)=-2.222851 max|CHSH|=2.222851 |w-|cos||=6.34e-01 no
+P3  L2 ratio max(F,1/F)
+  D=sqrt3/2                              max|E+cos|=0.149842 max|marg|=0.000000 CHSH(std)=-3.229911 max|CHSH|=3.229911 |w-|cos||=4.12e-01 no
+  D=1                                    max|E+cos|=0.092183 max|marg|=0.000000 CHSH(std)=-3.060364 max|CHSH|=3.060364 |w-|cos||=3.07e-01 no
+  D=pi/2                                 max|E+cos|=0.055965 max|marg|=0.000000 CHSH(std)=-2.665310 max|CHSH|=2.665310 |w-|cos||=2.67e-01 no
+P4  L1 vergence scale of the past image s(fold(a-l); D)
+  D=1/2                                  max|E+cos|=0.210489 max|marg|=0.000000 CHSH(std)=-2.000000 max|CHSH|=2.000000 |w-|cos||=1.00e+00 no
+  D=sqrt3/2                              max|E+cos|=0.046950 max|marg|=0.000000 CHSH(std)=-2.646174 max|CHSH|=2.646174 |w-|cos||=1.46e-01 no
+  D=1                                    max|E+cos|=0.034355 max|marg|=0.000000 CHSH(std)=-2.696574 max|CHSH|=2.696574 |w-|cos||=1.06e-01 no
+  D=pi/2                                 max|E+cos|=0.013357 max|marg|=0.000000 CHSH(std)=-2.778391 max|CHSH|=2.778391 |w-|cos||=4.04e-02 no
+  D=inf(1e6)                             max|E+cos|=0.000059 max|marg|=0.000017 CHSH(std)=-2.828517 max|CHSH|=2.828528 |w-|cos||=2.23e-02 REPRODUCES
+P1s both legs: P1(a) * P1(b)
+  D=sqrt3/2                              max|E+cos|=0.197765 max|marg|=0.000000 CHSH(std)=-3.519207 max|CHSH|=3.519207 |w-|cos||=2.50e-01 no
+  D=1                                    max|E+cos|=0.197765 max|marg|=0.000000 CHSH(std)=-3.519207 max|CHSH|=3.519207 |w-|cos||=2.50e-01 no
+P1-3D sphere D=0.8660: max|E + a.b|=0.000000 max|marg|=0.000000
+P1-3D sphere D=1.0000: max|E + a.b|=0.000000 max|marg|=0.000000
+
+PRODUCT-1 CHECK (lambda grid, a = 0)
+  D=sqrt3/2: max|F_AB*F_BA - 1|=2.2e-16; normalised shares S_p*S_f ranges 0.187 (not fixed); ln F_AB + ln F_BA max 4.4e-16
+  D=1: max|F_AB*F_BA - 1|=2.2e-16; normalised shares S_p*S_f ranges 0.160 (not fixed); ln F_AB + ln F_BA max 4.4e-16
+  D=pi/2: max|F_AB*F_BA - 1|=2.2e-16; normalised shares S_p*S_f ranges 0.084 (not fixed); ln F_AB + ln F_BA max 2.2e-16
+  L1 (D=sqrt3/2): s(phi)*s(90-phi) range 0.675; s(past)*s(future) with future at 180-phi = 0 (no reading behind the eyes' line): not 1
+
+GENERIC CHECK: asymmetry |g(rA)-g(rB)|/(g(rA)+g(rB)) for other size laws
+  r^-2 (his) D=sqrt3/2                   max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  r^-2 (his) D=1                         max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  r^-2 (his) D=pi/2                      max|E+cos|=0.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427 |w-|cos||=9.52e-10 REPRODUCES
+  r^-1       D=sqrt3/2                   max|E+cos|=0.039048 max|marg|=0.000000 CHSH(std)=-2.961586 max|CHSH|=2.961586 |w-|cos||=1.16e-01 no
+  r^-1       D=1                         max|E+cos|=0.029982 max|marg|=0.000000 CHSH(std)=-2.932726 max|CHSH|=2.932726 |w-|cos||=8.92e-02 no
+  r^-1       D=pi/2                      max|E+cos|=0.012653 max|marg|=0.000000 CHSH(std)=-2.873945 max|CHSH|=2.873945 |w-|cos||=3.78e-02 no
+  r^-3       D=sqrt3/2                   max|E+cos|=0.038916 max|marg|=0.000000 CHSH(std)=-2.683115 max|CHSH|=2.683115 |w-|cos||=1.27e-01 no
+  r^-3       D=1                         max|E+cos|=0.033185 max|marg|=0.000000 CHSH(std)=-2.704697 max|CHSH|=2.704697 |w-|cos||=1.07e-01 no
+  r^-3       D=pi/2                      max|E+cos|=0.017474 max|marg|=0.000000 CHSH(std)=-2.763653 max|CHSH|=2.763653 |w-|cos||=5.42e-02 no
+  r^-4       D=sqrt3/2                   max|E+cos|=0.070245 max|marg|=0.000000 CHSH(std)=-2.558126 max|CHSH|=2.558126 |w-|cos||=2.37e-01 no
+  r^-4       D=1                         max|E+cos|=0.062276 max|marg|=0.000000 CHSH(std)=-2.589840 max|CHSH|=2.589840 |w-|cos||=2.07e-01 no
+  r^-4       D=pi/2                      max|E+cos|=0.036601 max|marg|=0.000000 CHSH(std)=-2.690365 max|CHSH|=2.690365 |w-|cos||=1.16e-01 no
+  exp(-r)    D=sqrt3/2                   max|E+cos|=0.009246 max|marg|=0.000000 CHSH(std)=-2.859422 max|CHSH|=2.859422 |w-|cos||=3.05e-02 no
+  exp(-r)    D=1                         max|E+cos|=0.004752 max|marg|=0.000000 CHSH(std)=-2.844333 max|CHSH|=2.844333 |w-|cos||=1.59e-02 no
+  exp(-r)    D=pi/2                      max|E+cos|=0.003841 max|marg|=0.000000 CHSH(std)=-2.814124 max|CHSH|=2.814124 |w-|cos||=1.14e-02 no
+  unnormalised |rA^-2-rB^-2| D=sqrt3/2   max|E+cos|=0.182466 max|marg|=0.000000 CHSH(std)=-3.384565 max|CHSH|=3.384565 |w-|cos||=4.26e-01 no
+  unnormalised |rA^-2-rB^-2| D=1         max|E+cos|=0.134105 max|marg|=0.000000 CHSH(std)=-3.260965 max|CHSH|=3.260965 |w-|cos||=3.33e-01 no
+
+FACING TEST: A reads p/f, B reads f/p, outcome = sign of the log reading, weight |tanh(R/2)| (P1)
+  A p/f, B f/p           max|E+cos|=0.000000 max|E-cos|=2.000000 max|marg|=0.000000 CHSH(std)=-2.828427 max|CHSH|=2.828427
+  both p/f (control)     max|E+cos|=2.000000 max|E-cos|=0.000000 max|marg|=0.000000 CHSH(std)=+2.828427 max|CHSH|=2.828427
+  both f/p (control)     max|E+cos|=2.000000 max|E-cos|=0.000000 max|marg|=0.000000 CHSH(std)=+2.828427 max|CHSH|=2.828427

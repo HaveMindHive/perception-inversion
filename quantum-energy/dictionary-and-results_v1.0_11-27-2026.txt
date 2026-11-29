@@ -1,0 +1,50 @@
+QUANTUM ENERGY IN tUrUq's NUMBER THEORY AND PERCEPTION THEORY, v1.0, 11-27-2026
+For his correction. Pre-registration: preregistration_v1.0_11-27-2026.txt (written first).
+Build: perception_quantum_energy_v1.0_11-27-2026.py (every exact item is an assert). Raw: results-raw_v1.0_11-27-2026.txt.
+
+His words (verbatim): "but the thing is we dont have to keep that scale, im just curious what this does to quantum energy"
+"okay. lets go this is good and the fact i am saying this as number theory and perception theory is the radical part not the chart"
+
+=== 1. DICTIONARY ===
+D1 The now = overlap of two observation spheres. [his words] "the now is shared overlap. it is where the spheres of observable from observation points show that two observers are defining a now."
+D2 The unit = sphere of 1 tP diameter, rim C = pi tP, neighbours 1 tP apart. [his words] "2 one planck time diameter. so pi planck time C. and they can be a planck length apart"
+D3 Scale is free. [his words] "we dont have to keep that scale". So every energy is a COUNT of the unit, hbar c / D, at any D. [reading, confirm]
+D4 Energy = one energy, stated over a compression. [his words 10-22] "all states carry equal energy, stated over a compression or expansion". Quantum energy of a turn = how many times the one is compressed into the turn: E = 1 / T (the one witnessed, /, by the turn). The one = the action h. [reading, confirm]
+D5 Facings: [his words] "f/p is -1. p/f is 1". Time faces past (+, physical); energy is the inverse facing of time, so energy faces future (-). E x T = the one (operator x). [reading, confirm]
+D6 Energy mirror = his fold inversion. [his formula] F(n) = n/(Q-n), F(n) F(Q-n) = 1. Split a period at the now: past n, future Q-n. Then E_past/E_future = 1/F(n) (exact, Q = 7, 13, 19, 1729, all n). Energies mirrored about a centre multiply to the centre squared, same form as F(n) F(Q-n) = 1. [reading, confirm]
+D7 Width of the now = unity gap 4Q/(Q^2-1) of the straddling pair, product 1. [derived, his fold]
+D8 Equal-energy offshoots: long = b - a, short = a + b. [derived 10-22, he said "explore, test, use the one that works"]
+D9 The one is not a position: [his words] "there is no observer at one, one is a concept of one. there is nothing on the inside, literally, nothingness."
+D10 Dark energy = energy outside every overlap. [his words] "dark energy is just unobserved and unobservable ... its like a map failure". [reading of where it sits, confirm]
+
+=== 2. TESTS (pre-registered) AND OUTCOMES ===
+T6 One turn of the unit rim. C = pi D carries exactly 2 (hbar c/D) at EVERY D; C = 2 pi D carries 1. The 2 does not depend on scale. Reading: one count per end of the diameter (observer and operator). Restatement of E = hbar omega (2 = diameter/radius).
+T1a Zero point 1/2: REPRODUCED. Smallest fold Q = 1: pair (0, 1) = nothingness and the one, F(0) = 0; the now sits at exactly 1/2. Generic: every half-integer is a midpoint of whole numbers; the number is a restatement, the REASON is new (below).
+T1b Zero point from his 30 degree cone: REPRODUCED, share sin 30 = 1/2 exactly. Generic: 1/2 is the commonest simple fraction; weak on its own.
+T2 Oscillator n + 1/2: REPRODUCED. Level n = the now of the odd fold Q = 2n+1, E_n/quantum = Q/2 (n = 0..49 exact). Step Q -> Q+2 = level step 1. Restatement in number; reading: oscillator levels live only at odd Q, where the now has width and no position.
+T3a Hydrogen lines: REPRODUCED for all 780 pairs n < m <= 40. Levels n and m are a mirror pair n -> Q - n in the fold Q = n + m; F(n) = n/m, F(m) = m/n, product 1; gap g = m/n - n/m.
+    1/n^2 - 1/m^2 = g / (n x m) = g^2 / (Q x d),  Q = a + b (his short), d = b - a (his long).
+    The pre-registered form g^2/(Q d) held. Lyman alpha (1,2): Q = 3, g = 3/2, line 3/4.
+T3b Adjacent lines: REPRODUCED, n = 1..199: line(n, n+1) = (4Q/(Q^2-1))^2 / Q with Q = 2n+1. A hydrogen step between neighbours = (width of the now)^2 / fold.
+T3 generic: monomials g^a Q^b d^c P^e (exponents -4..4). 1/n ladder: 8 forms (simplest g/Q). 1/n^2: 7 forms (simplest g/P). 1/n^3 and 1/n^4: NONE. So the fold mirror pair writes exactly the 1/n and 1/n^2 ladders as single products; not every power. Inverse square is not unique; it is one of two. Algebra under it: difference of squares.
+T4 Casimir zeta(-3) = 1/120: NOT REPRODUCED by facings alone. Alternating facing (+ past, - future) cube sum, Abel limit, gives exactly -1/8. Reaching 1/120 needs the extra division by (1 - 2^4) = -15, the standard Euler relation; I did not find that step in his rules. Hint only: 2^4 = 16 is his cycle number (wavelength x harmonic = 16); not counted.
+T5a Lens, reach reading (centre on the other's rim): volume share 5/16 exactly; now-disk radius^2 = 3/4, i.e. radius sqrt3/2 = HIS RING from the LEAN build (same geometry, so expected). Now-disk area 3/16, lens surface 1/2 of one sphere. 3/16 + 5/16 = 8/16 holds ONLY at this separation (one root in (0,2), x = 1; the other two sum relations have no root). Mixed area/volume shares, so hint.
+T5b His literal unit (diameter tP, centres tP apart): spheres TOUCH; overlap volume 0, one contact point. The now holds no volume: matches "all points are never in the now" and "now is like zero and nothingness". He must pick T5a or T5b.
+
+=== 3. NEW vs RESTATEMENT ===
+Restatement (numbers): T6, T2, T3 numbers, T4 -1/8.
+What the framing gives that the standard one does not:
+ (a) A REASON for the zero point: the ground state is the now of the smallest fold, halfway between nothingness 0 and the one. Standard theory gets 1/2 from operator algebra with no picture.
+ (b) A selection reading: oscillator states only at odd Q (now with width); even Q puts a position on the mirror.
+ (c) Every hydrogen photon is a mirror swap n -> Q - n in the fold Q = n + m, and its energy is the fold gap witnessed by n x m, built from both his equal-energy offshoots (a+b, b-a). Adjacent lines are the squared width of the now. The standard picture has no fold or mirror here.
+ (d) Scale-free count: 2 quanta per C = pi turn at every D.
+ (e) His literal unit makes the now a contact point with zero overlap (T5b).
+None of (a)-(e) predicts a number the standard theory lacks yet.
+
+=== 4. QUESTIONS FOR HIM (where his rules stop) ===
+Q1 Centres a Planck length apart with a 1 tP diameter means the spheres just touch (now = one point, overlap 0). Or does the sphere of observable reach 1 tP in radius (overlap 5/16, now-disk = your sqrt3/2 ring)?
+Q2 Is energy the inverse facing of time (E x T = the one, energy faces future, f/p = -1), or does energy carry its own facing?
+Q3 Is the zero point the now of Q = 1 (between 0 and the one)? If yes, is the ground state "observed" at all, or is it map failure like dark energy?
+Q4 Hydrogen: is a photon the observer swap n -> Q - n in the fold Q = n + m? Then what sets the fold: the two levels, or something outside them?
+Q5 Casimir: is there a rule in your system for the step from the facing sum -1/8 to 1/120 (the division by 15 = 16 - 1)?
+Q6 The 2 per C = pi turn: one per end of the diameter (observer and operator), or one per facing (+ and -)?

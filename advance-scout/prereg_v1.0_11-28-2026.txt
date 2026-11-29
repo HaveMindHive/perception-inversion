@@ -1,0 +1,25 @@
+PRE-REGISTRATION, perception advance scout, 11-28-2026 (written before any computation)
+His rule used (verbatim, 11-27): "the now is shared overlap. it is where the spheres of observable from observation points show that two observers are defining a now."
+His rule (11-28, Q1): "they overlap thats impossible to get wrong if you understand my system." -> each sphere reaches the other's centre.
+His words (11-09): "put 50 people in 50 slices and had the center be open and had a bright light source that flashed ... that would create a precise shared now."
+His words (11-09): "the IP is shared, its a singularity, a 0 event."
+
+C1 PRECISE SHARED NOW OF N OBSERVERS (surround rule).
+  Setup: N observers at points c_k, one event E (taken at origin). Each observer's sphere of observable reaches the event: ball B(c_k, |c_k|).
+  The N-observer shared now = intersection of all N balls.
+  Claim: the shared now is EXACTLY one point (the 0 event) iff E lies in the convex hull of the observers; otherwise it has positive volume.
+  Test: (a) proof sketch; (b) exact check on the 50-slice room (N = 2..50 on a ring), on random rational configurations in d = 2, 3, 4 (sample points, test exact rational membership).
+  PASS: no counterexample in any test. DEAD: any configuration where the hull condition and the point/volume outcome disagree.
+  Can-it-fail: yes, observers all on one side of E must give positive volume.
+
+C2 SHARED NOW IS NOT TRANSITIVE; THE N-OBSERVER NOW IS DECIDED BY GROUPS OF d+1.
+  Claim: pairwise shared nows do not give a common now (exact counterexample), and in d dims a common now of N observers exists iff every d+1 of them share one (d = 3: every 4, his pyramid of observer, operator, hidden third plus one).
+  Test: exact counterexamples (3 observers pairwise overlapping, no common point) in d=2,3; check that d+1 is the least group size that decides (find a d-group-consistent but empty family).
+  PASS: counterexamples exist and d+1 is tight in d = 2, 3. DEAD: d is enough.
+
+C3 COMMON NOW SHARE FOR MUTUALLY REACHING OBSERVERS (all 1 apart, radius 1).
+  Claim: shares of one sphere held in common by k = 1..d+1 mutually reaching observers form a definite ladder; k=2 in 3D = 5/16 (known). Prediction written now: k=3 and k=4 shares are NOT rational (involve arccos / pi), so 5/16 is the only rational rung above 1.
+  Test: compute exactly (sympy) the k=3 and k=4 volumes in 3D, and k=2,3 areas in 2D.
+  PASS: values computed exactly and the rationality prediction holds. DEAD: a rational k=3 or k=4 share.
+
+Prior art check for each before any "new" label. Labels: ADVANCE / LEAD / DEAD.
