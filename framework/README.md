@@ -7,7 +7,6 @@ This repo is the working record: the whitepaper, the research corpus behind it, 
 ## Structure
 
 - `whitepaper/pif-working-whitepaper_v1.0_08-22-2026.md` — the working whitepaper: eight commitments (C1–C8), what supports each, what's in tension, and the highest-leverage next moves.
-- `whitepaper/scalar-dimensionality-pif-synthesis_v1.0_08-22-2026.md` — an adversarial internal-consistency check run against the framework's own arithmetic and prior documents (this is where the Hubble-exponent and clock-prediction issues were first caught and verified by hand).
 - `research/` — the section-by-section literature research the whitepaper draws on (`section-02` through `section-12`) plus `00-SYNTHESIS`, the cross-section synthesis.
 - `calculations/` — worked derivations, in order:
   1. `conformal-algebra-scale-time-calculation_v1.0_08-22-2026.md` — the task framing for the first calculation.
