@@ -1,7 +1,0 @@
-Scout report 11-28-2026 (saved by main session). No ADVANCE this round.
-C1 LEAD: observers whose spheres reach event E share exactly one point (the 0 event) iff E is inside their convex hull; one-sided observers open a volume. 1254/1254 exact checks (d=2,3,4; N=2..8); 50-slice ring gives the flash point; overreach eps on a tetrahedron gives now width sqrt3*eps. Math known (Kalantari arXiv:1204.1873, Gordan); no source uses it as the definition of a shared now.
-C2 DEAD as new: pairwise nows do not make a common now; in 3D groups of 4 decide it (Helly 1913). His pyramid of 4 is the smallest deciding group.
-C3 DEAD as new: shared share k=2 5/16, k=3 0.16038767815..., k=4 0.10078273498... (irrational); known (Chkhartishvili 2001, arXiv:1009.1443, 1301.5515).
-Next for C1: now width when observers sit at unequal distances (checked against 4Q/(Q^2-1) without fitting), or the light-cone version.
-
-CORRECTION 11-28: these tests used my representation, not his method (see shared-now_v1.0_11-28-2026/notes/CORRECTION_method-representation_v1.0_11-28-2026.txt). DEAD labels here are not verdicts on his method.

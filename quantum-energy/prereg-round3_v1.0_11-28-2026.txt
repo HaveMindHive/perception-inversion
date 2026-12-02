@@ -1,9 +1,0 @@
-Pre-registration, round 3 (11-28-2026, written before running).
-Claim under test: the 16 in the shared-now overlap 5/16 (3D) is the same 16 = 2 x 2^3 = 2^(d+1) from the Casimir step (two projections x scale-2 copy).
-Generic test: compute the overlap fraction (each sphere reaches the other's centre) in d = 1..9 dimensions.
-PASS if every rational case has denominator dividing 2^(d+1) in a way that tracks d. DEAD if the 16 shows only in d=3.
-
-RESULT (run after the pre-registration): overlap fractions, exact: d=1 1/2, d=3 5/16, d=5 53/256, d=7 289/2048, d=9 6413/65536; even d irrational (pi and sqrt3).
-Denominators 2^1, 2^4, 2^8, 2^11, 2^16 vs 2^(d+1) = 4, 16, 64, 256, 1024. Match only at d=3. DEAD as pre-registered: the 16 in 5/16 and the Casimir 16 are not the same reading. Dead is info: the two projections' 16 lives in the count, not in the sphere geometry.
-
-CORRECTION 11-28: these tests used my representation, not his method (see shared-now_v1.0_11-28-2026/notes/CORRECTION_method-representation_v1.0_11-28-2026.txt). DEAD labels here are not verdicts on his method.

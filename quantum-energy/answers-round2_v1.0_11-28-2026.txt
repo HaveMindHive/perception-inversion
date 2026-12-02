@@ -1,6 +1,0 @@
-Round 2 (11-28-2026), after his answers. All checks run in exact fractions (python, "all checks True").
-Q5 Casimir: zeta(-3)=1/120; alternating sum eta(-3)=(1-2^4)zeta(-3)=-1/8. The 16 = 2 (his two projections, past and future) x 2^3 (the evens are the whole line at scale 2, cubed). Rule: whole = alternating / (1 - 2 x 2^3). Known identity (eta-zeta relation); new part is the reason in his terms. Evens as family members carry the 15.
-Q1 overlap: spheres each reaching the other's centre: lens = 5/16 of a sphere, meeting disk radius sqrt(3)/2. Adopted per his answer.
-Q3 ground state: oscillator centre value psi_n(0) ~ H_n(0). Q=2n+1: Q mod 8 = 1 peak up, 5 peak down, 3 and 7 node (zero). Ground state Q=1 = peak (antinode). Terms: node (the 0), antinode (the max peak).
-Q4 photon fold: 1/n^2-1/m^2 = Q(m-n)/(nm)^2 with Q=n+m, checked n<m<60. Q is forced: start + end. Not a free knob.
-Q6: 2 per turn = the two projections of the observer in the 3 (past, future). Same 2 as in the 16 above.
