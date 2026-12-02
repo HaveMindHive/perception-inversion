@@ -13,16 +13,16 @@ Physics has no accepted definition of a "now" that two observers share. This rep
 - The operator swings 30 degrees into past and future with the observer as the hinge. One swung position is "-" and one is "+".
 - A hidden third position, 1 lss from all three and above the axis, completes the equilateral triangle pyramid.
 - "the now is shared overlap", where the spheres of observable from each observation point meet.
-- "they are the same but not percieved to be the same, exactly as you find perception in a mirror", and "mirrors always show a facing change".
-- "the time lag is not real, its a two way perception".
+- "they are the same but not perceived to be the same, exactly as you find perception in a mirror", and "mirrors always show a facing change".
+- "the time lag is not real, it's a two-way perception".
 
 ## Correction from the author (11-28-2026)
 
-The first build below used plain spheres as the observable and put the 0 at the middle of the leg. The author corrected it: "the "now" appears when we have an observer, and its a singulare now composed of the doughnut shape overlap and the now is a focal point that only observer and its spheres can comprehend. it is a timeless now". Rebuilt from his words (`construction-v2/`): the circle of one (C = pi, diameter 1 lss) with the observer on its rim, rotated into past and future so the far end reaches 1 lss, is forced to be the horn torus. It is the only doughnut whose overlap is a single point, and that point is the observer. "three is that pulse overlapping to share a now, which is the diameter line between observer (stationary) and observer/operator". 
+The first build below used plain spheres as the observable and put the 0 at the middle of the leg. The author corrected it: "the "now" appears when we have an observer, and it's a singular now composed of the doughnut-shaped overlap and the now is a focal point that only observer and its spheres can comprehend. it is a timeless now". Rebuilt from his words (`construction-v2/`): the circle of one (C = pi, diameter 1 lss) with the observer on its rim, rotated into past and future so the far end reaches 1 lss, is forced to be the horn torus. It is the only doughnut whose overlap is a single point, and that point is the observer. "three is that pulse overlapping to share a now, which is the diameter line between observer (stationary) and observer/operator". 
 
 ### His 3: one shared system (`construction-v3/`, exact sympy)
 
-The author's correction: "its a shared system not two individual systems overlapping. its shared reality, not cocurrent individual realities". An earlier version here gave each observer its own doughnut and reported where they crossed; that was a misbuild and is withdrawn.
+The author's correction: "it's a shared system, not two individual systems overlapping. It's shared reality, not concurrent individual realities". An earlier version here gave each observer its own doughnut and reported where they crossed; that was a misbuild and is withdrawn.
 
 One circle of one (diameter 1 lss) holds both observers at the two ends of its diameter: the stationary observer O and the observer/operator O'. One doughnut, the circle turned about the tangent at O:
 
