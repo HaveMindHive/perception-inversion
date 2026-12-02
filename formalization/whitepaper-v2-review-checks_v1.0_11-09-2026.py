@@ -129,7 +129,7 @@ for lab in (1873, 5199, 8633, 11959):
     say("16b", f"label {lab}: second-axis step {360*lab/13832:.3f} deg")
 # 17. Twin-prime rank: how many twins < 1e5 land within 0.1807 deg of 135 (need CSV)
 import csv, os
-fn = "/Users/paymore/HaveMindHive/perception-inversion-formalization_v1.0_11-09-2026/angle-chain-twins_v1.0_11-09-2026.csv"
+fn = os.path.expanduser("~/HaveMindHive/perception-inversion-formalization_v1.0_11-09-2026/angle-chain-twins_v1.0_11-09-2026.csv")
 if os.path.exists(fn):
     with open(fn) as fh:
         rows = list(csv.DictReader(fh))

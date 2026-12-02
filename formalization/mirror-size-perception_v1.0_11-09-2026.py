@@ -1,3 +1,4 @@
+import os
 """Mirror size perception: the perceptual math of a plane mirror in the two-observer model,
 and an honest re-measurement of photo 18 (toothpicks on a ruler into a mirror).
 
@@ -10,7 +11,7 @@ from PIL import Image
 from scipy.ndimage import median_filter, uniform_filter1d, gaussian_filter1d
 from scipy.optimize import least_squares
 
-PHOTO = "/Users/paymore/HaveMindHive/mirror_toothpick_05-07-2026/blurred_perpendicular_05-08-2026.jpeg"
+PHOTO = os.path.expanduser("~/HaveMindHive/mirror_toothpick_05-07-2026/blurred_perpendicular_05-08-2026.jpeg")
 rng = np.random.default_rng(1729)
 
 # =====================================================================

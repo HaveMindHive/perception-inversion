@@ -329,7 +329,7 @@ The one thing that repeats across all four clusters: every exact result today ho
 
 ---
 
-## 10. File index (all in /Users/paymore/HaveMindHive/ unless marked)
+## 10. File index (all in ~/HaveMindHive/ unless marked)
 
 | file | one line |
 |---|---|
@@ -354,7 +354,7 @@ The one thing that repeats across all four clusters: every exact result today ho
 | `kshell-compton-onsets_v1.0_10-20-2026.md` + `.py` + `.out.txt` | direction N1 run on Al, Si (and C, Mg, Cu); onset at 1 cell by construction; TA at base rate; TC coordinate; the lab protocol; sky-angle gate energies |
 | `nuclide-straddler-scan_v1.0_10-20-2026.md` + `.py` + `.out.txt` + `nuclide-ground-states-iaea_v1.0_10-20-2026.csv` | U5 run on 926 ground-state moments; six families absent at 0.03 % once decimal quotes are respected; 35 mirror pairs; deuteron and t/h inside their families |
 | `per-perceiver-time-wave_v1.0_10-20-2026.md` + `.py` + `.out.txt` | three period rules; parameter count; forced test 0 of 24; wave zeros at halves and 18ths; Koide as K = 1/(3 cos^2 phi), theta(4); delta lock at pi/18 absent; 4/18 named |
-| `/Users/paymore/.claude/projects/-Users-paymore/CLAUDE.local.md` | the boot file: generating mechanism, fold, six views, k-levels, formulas (Delta = 4/Q, T(d), m ~ abs(eps Psi)) |
+| `~/.claude/projects/-Users-paymore/CLAUDE.local.md` | the boot file: generating mechanism, fold, six views, k-levels, formulas (Delta = 4/Q, T(d), m ~ abs(eps Psi)) |
 | memory: `scalar-dimensionality.md`, `feedback_dead_is_info_preregistration.md` (with the 10-20-2026 refinement), `feedback_fold_not_exclusively_1729.md`, `feedback_no_sm_compliance_grading.md`, `feedback_standard_science_is_a_working_lens.md` | the structure and the rules this report was written under |
 
 ---

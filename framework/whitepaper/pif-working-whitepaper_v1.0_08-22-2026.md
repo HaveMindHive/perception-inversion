@@ -953,7 +953,7 @@ Independent convergence across sections that did not see each other's work is a 
 
 All twelve source documents, plus the separate mirror study.
 
-**Research directory:** `/Users/paymore/HaveMindHive/perception-inversion-research_v1.0_08-22-2026/`
+**Research directory:** `~/HaveMindHive/perception-inversion-research_v1.0_08-22-2026/`
 
 | File | Covers | Headline content |
 |---|---|---|
@@ -974,7 +974,7 @@ All twelve source documents, plus the separate mirror study.
 
 | File | Covers | Headline content |
 |---|---|---|
-| `/Users/paymore/Library/Mobile Documents/com~apple~CloudDocs/mirror physics and perception study.md` | C1 (directly) | Physics of mirror reflection (geometric optics, wave optics, Fresnel, **Ewald-Oseen extinction**, QED path integrals, real vs virtual images, aberrations, six independent verifications of virtual-image location, the one-way-speed problem) set against the perception literature (**Bertamini's program**: head-size illusion, Venus effect, projected-size overestimation, the invisible mirror plane; **Higashiyama's psychophysics**: depth contraction, curvature-dependent distance, size-distance coupling under reduced cues). Part III states the anomaly cleanly and gives the **three-hypothesis H1/H2/H3 fork**; Part IV lists physics-side, perception-side, and cross-cutting open questions; Part V is a deliberately unwritten comparison space with structured prompts for placing a framework against the material. |
+| `~/Library/Mobile Documents/com~apple~CloudDocs/mirror physics and perception study.md` | C1 (directly) | Physics of mirror reflection (geometric optics, wave optics, Fresnel, **Ewald-Oseen extinction**, QED path integrals, real vs virtual images, aberrations, six independent verifications of virtual-image location, the one-way-speed problem) set against the perception literature (**Bertamini's program**: head-size illusion, Venus effect, projected-size overestimation, the invisible mirror plane; **Higashiyama's psychophysics**: depth contraction, curvature-dependent distance, size-distance coupling under reduced cues). Part III states the anomaly cleanly and gives the **three-hypothesis H1/H2/H3 fork**; Part IV lists physics-side, perception-side, and cross-cutting open questions; Part V is a deliberately unwritten comparison space with structured prompts for placing a framework against the material. |
 
 ---
 

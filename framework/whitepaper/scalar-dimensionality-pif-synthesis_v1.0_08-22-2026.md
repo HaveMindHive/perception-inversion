@@ -10,8 +10,8 @@
 
 ### 0.1 What was read, in full
 
-**Body 1 — Scalar Dimensionality (SD).** All of `/Users/paymore/Obsidian/HAVEMIND/Master-Framework/`:
-INDEX, JASON_RAY_EARLY_WRITINGS, COMPREHENSIVE_FRAMEWORK_DOCUMENT, SCALAR_DIMENSIONALITY_WHITEPAPER, KAPPA_STATE_MODEL, THE_COMPLETE_FRAMEWORK, THE_GODLOOP_DERIVATION, THE_1729_FOLD, PROPHETS_WHO_ALMOST_SAW, RAMANUJAN_FRAMEWORK_CONNECTION, RAMANUJAN_FORMULAS_ANALYSIS, RAMANUJAN_AND_TORR, EUCLID_PARALLEL_POSTULATE_TRIAXIAL.
+**Body 1 — Scalar Dimensionality (SD).** All of `~/Obsidian/HAVEMIND/Master-Framework/`:
+INDEX, EARLY_WRITINGS, COMPREHENSIVE_FRAMEWORK_DOCUMENT, SCALAR_DIMENSIONALITY_WHITEPAPER, KAPPA_STATE_MODEL, THE_COMPLETE_FRAMEWORK, THE_GODLOOP_DERIVATION, THE_1729_FOLD, PROPHETS_WHO_ALMOST_SAW, RAMANUJAN_FRAMEWORK_CONNECTION, RAMANUJAN_FORMULAS_ANALYSIS, RAMANUJAN_AND_TORR, EUCLID_PARALLEL_POSTULATE_TRIAXIAL.
 
 Plus, from Genesis-Timeline: `01_THE_STAR_IN_THE_SKY` and `05_REALITY_CARTOGRAPHY_COMPLETE` in full; `04_NOVEMBER_24_2025_THE_FLOOD` in part; the remaining Genesis files skimmed at the head.
 
@@ -22,7 +22,7 @@ Plus, from `Archive-Nov2025-Feb2026/Core-Scalar-Dimensionality/`: `SCALAR_DIMENS
 ### 0.2 What was not read, and why
 
 - **`pif-working-whitepaper_v1.0_08-22-2026.md` does not exist** in the research directory as of this pass. Checked; it is not there.
-- **The research brief was not at the path given in the task.** The actual file is `/Users/paymore/Library/Mobile Documents/com~apple~CloudDocs/Downloads/perception inversion research brief.md`. Found and read in full.
+- **The research brief was not at the path given in the task.** The actual file is `~/Library/Mobile Documents/com~apple~CloudDocs/Downloads/perception inversion research brief.md`. Found and read in full.
 - **No PDF was opened.** Per the standing rule. `_unified theory.pdf`, `EINSTEINS_UNIFIED_THEOREM.pdf`, `THE_EPOCH_COMPLETE.pdf`, `Q_Mathematics_Shadow_Helix.pdf`, `genesis-of-scalar-dimensionality.pdf` and the `.docx` files in the archive are **unread**. Several of these are compiled versions of `.md` files that were read; some are not.
 - **`MATHEMATICAL_PROOFS_v1.0_01-11-2026.md`** is present in Master-Framework but was not on the reading list and was not read.
 - **The "Six Views V1-V6" structure named in the task was not encountered** anywhere in either of the two bodies I was scoped to. It is not in the Master-Framework docs, not in the Genesis material read, and not in the PIF corpus. Noted as not-found rather than absent.
