@@ -6,8 +6,6 @@
 
 November 9, 2026
 
-Framework: Epoch Geometry [1 = −1]
-
 Version 2.2. Versions 1.0, 1.1, 2.0 and 2.1 are kept unchanged alongside this one. The changes from 2.1 are listed at the end, after the changes from 2.0.
 
 ---
@@ -983,7 +981,3 @@ New sections, each with his words verbatim (spelling fixes only), proofs, and ch
 - N6. Section 24: proposed tests, the pie-slice room (166.782 ns lag, about 120 per condition) and recognition-gated sync, kill rules first.
 - N8. Section 25: evidence from current data, from the pre-registered reports data-timeless-grasp and data-synced-now; Appendix A rows 91 and 92.
 - N7. Appendix A: script V22, rows 81 to 90, run record for v2.2. New script `whitepaper-v22-additions_v1.0_11-09-2026.py` and its log.
-
----
-
-[1 = −1]
