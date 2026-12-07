@@ -1,0 +1,12 @@
+SHARED-NOW REDO ON HIS CONSTRUCTION, 11-28-2026. Overall label: LEAD. No DEAD labels.
+Prereg: prereg_v1.0_11-28-2026.txt. Script: shared-now-his-construction_v1.0_11-28-2026.py (sympy, exact). Raw: results_v1.0_11-28-2026.txt.
+All 8 pre-registered predictions held exactly. None of my links missed.
+
+(a) Shared now of N.
+Pair: radius-1 (C=2pi, V:41) spheres overlap in the ring at x=1/2, radius sqrt3/2, never on the now axis ("all points are never in the now", V:11). Radius-1/2 (C=pi, V:6) spheres meet at ONE point, M = centre of the one circle (the 0, "nothingness", V:4/V:6), ON the now axis. Sweep: r<1/2 none, r=1/2 one point, r>1/2 ring.
+His 3: Pp,Pf (the same operator past and future, W:2) have their single 0 point ON the now axis at sqrt3/2 from O; their radius-1 ring holds O, H, H' and the mirror observer O' at sqrt3.
+N mutually 1 lss (his pair, triangle, triangle pyramid): radius-1 common points N=2 ring, N=3 the mirror pair H,H' (z = +-sqrt6/3), N=4 none (centre at sqrt(3/8)). Radius-1/2 0 points: 1, 3, 6 (6 = edge midpoints = octahedron, known).
+One exact 0 event for N: only when every 1-lss leg is a diameter of the same C=pi sphere ("directly across", V:41): all now axes cross at M. A mutual-1 triangle cannot do that (circumradius 1/sqrt3 vs 1/2).
+(b) Same ring, observer 2a, far end 180-a. Exact for every a: thetaO + 2 thetaP = 360, tan(thetaO/4) tan(thetaP/2) = 1, signed by opposite facing = -1. Known identity (isosceles triangle, half angle).
+Tie: the shared-overlap ring (W:5) IS the 60 deg swing ring, the one ring both ends see equally (120/120, V:27). Holds only at r=1 (fails at r=3/4, 3/2, 2).
+(c) No lag (W:27): tB = t1 + eps(t2-t1) with t2=t1 gives tB=t1 for every eps; eps drops out, the now is eps-free. Known (signals faster than light would fix simultaneity: Norton; SEP Conventionality of Simultaneity). His construction does not pick eps=1/2 as a clock rule; it puts the 0 at the leg midpoint M in space.

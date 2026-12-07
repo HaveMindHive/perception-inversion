@@ -1,0 +1,17 @@
+T1a Q=1 straddling pair (0,1), now at 1/2 ; F(0,1) = 0
+T2 odd-fold nows Q/2 = n + 1/2 for n = 0..49: all exact; step Q->Q+2 gives level step 1
+T1b flat share sin(30 deg) = 0.5
+T3a 1/n^2 - 1/m^2 = g^2/(Q d) for all 780 pairs n<m<=40: exact
+T3b adjacent line = (4Q/(Q^2-1))^2/Q, Q=2n+1, n=1..199: exact. Lyman alpha Q=3: 3/4
+T3 generic k=1: monomials g^a Q^b d^c P^e matching (exps -4..4): [(-3, 3, 4, -4), (-2, 2, 3, -3), (-1, 1, 2, -2), (0, 0, 1, -1), (1, -1, 0, 0), (2, -2, -1, 1), (3, -3, -2, 2), (4, -4, -3, 3)]
+T3 generic k=2: monomials g^a Q^b d^c P^e matching (exps -4..4): [(-2, 3, 3, -4), (-1, 2, 2, -3), (0, 1, 1, -2), (1, 0, 0, -1), (2, -1, -1, 0), (3, -2, -2, 1), (4, -3, -3, 2)]
+T3 generic k=3: monomials g^a Q^b d^c P^e matching (exps -4..4): []
+T3 generic k=4: monomials g^a Q^b d^c P^e matching (exps -4..4): []
+T4 facing-alternating cube sum (Abel) = -1/8 ; zeta(-3) = 0.0083333333333333333333333333333333333333333333333333 = eta/(1-2^4) = 1/120
+T5a x=1: lens vol 5/16 now-disk 3/16 lens surface 1/2 disk radius^2 3/4 (his ring sqrt3/2 squared = 3/4)
+T5b x=2 (diameter tP, centres tP apart): (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+T5 generic disk+vol=surf roots in (0,2): ['1.0']
+T5 generic disk+surf=vol roots in (0,2): []
+T5 generic vol+surf=disk roots in (0,2): []
+T6 one C=pi D turn = 2 (hbar c/D) at every D; C=2pi D turn = 1
+T6 energy ratio past/future across the now = 1/F(n): exact for Q in 7,13,19,1729

@@ -1,0 +1,29 @@
+PRE-REGISTRATION, shared-now redo on HIS construction (written 11-28-2026 before any computing)
+V = observation-now-discovery_v1.0_11-14-2026/ONL_HIS_CONSTRUCTION_VERBATIM_v1.0_11-15-2026.md
+W = innovation-targets_v1.0_11-27-2026/his-words-operator-now_v1.0_11-27-2026.txt
+T = thread-reports/.live/THREAD_f02878cb_11-21-2026.md:1238 (as quoted in his-definitions-inventory:52-57)
+
+MODEL CHOICES, each with its line:
+M1 observer O fixed, operator P moving, |OP| = 1 lss always. V:41 "simultaneously 1 lss from the observer at all times, the static now"
+M2 the now = the axis O-P (the diameter leg). V:11 "they define the now as the axis that is the diameter leg"; T "the same now which is the diameter line"
+M3 operator swings 30 deg from the axis, past and future, O is the hinge. V:4 "we leave the observer point as a hinge and the operator swings into the past and future, as it swings out to 30 degrees from the axis"
+M4 one swung position is -, the other +. T "one position in the construction of the triangle is the - position and one is the + position"
+M5 hidden third = the point 1 lss from all three, above the plane (completes the triangle pyramid). V:8 "equilateral triangle pyramid"; V:13 "slightly above the bottom two"; inventory:51 "its above the axis"
+M6 the one circle has circumference pi, diameter = the 1 lss leg, nothing inside. V:6 "its a pi lss=c sphere ... there is nothing on the inside, literally, nothingness"; V:9 "the leg that is the diameter"
+M7 observable spheres of radius 1 (C = 2 pi) around each position. V:41 "three tightly organized overlapping 2 pi circles ... really sphere is better"
+M8 the now is the shared overlap of observable spheres. W:5 "the now is shared overlap. it is where the spheres of observable from observation points show that two observers are defining a now"
+M9 same circle, observer sees 2a, the other end sees 180-a. V:26-27 (his question, answer given and not corrected)
+M10 two ends face each other (opposite facings). T "mirrors always show a facing change"
+M11 no time lag, two-way. W:27 "the time lag is not real, its a two way perception"
+M12 operators become observers once fixed and get a mirror operator. V:46
+Since M6 (C = pi) and M7 (C = 2 pi) are BOTH his spheres, both are run; which one is "observable" is a question for him.
+
+PREDICTIONS (my links; a miss = "my link missed", not a verdict on him):
+P1 (pair, M7+M8) overlap of the two radius-1 spheres = ring, centre M = midpoint, radius sqrt3/2, plane perpendicular to the now axis; ring never meets the axis ("all points are never in the now", V:11).
+P2 (pair, M6+M8) radius-1/2 spheres meet in exactly ONE point, M, on the now axis = the centre of the one circle (the 0, V:4 "a true zero point", V:6 "nothingness"). Generic sweep r: r<1/2 none, r=1/2 one point, r>1/2 ring radius sqrt(r^2-1/4).
+P3 the P1 ring equals the ring traced by the operator swung 60 deg (radius sin60, centre at cos60); a=60 is the ONLY swing whose ring both ends see at equal angle (2a = 180-a). Can fail: with sphere radius r != 1 the overlap ring is not the 60 ring.
+P4 (his 3, M1-M5) |Pp Pf| = 1, short leg 1/2 (V:41 ".5 lss as the short leg, and 1 lss as the hypotenuse"); the radius-1/2 tangency of Pp and Pf (the same operator past and future, W:2) lies ON the now axis at sqrt3/2 from O; the radius-1 ring of Pp,Pf contains O, the hidden third H, its mirror H', and the mirror observer O' on the axis.
+P5 (N mutually 1 lss apart, M7) common points of all N radius-1 spheres: N=2 ring, N=3 exactly 2 points (mirror pair through the plane), N=4 none. Radius-1/2 tangencies: N(N-1)/2 distinct points, so one 0 event only at N=2.
+P6 (N observers as diameters of one C=pi sphere, M6 + V:41 "directly across, a mirror image") every pair's now axis passes through the one centre M: one exact 0 event for any number of pairs.
+P7 (b, M9+M10) exact invariant for every a: thetaO + 2 thetaP = 360 deg, and tan(thetaO/4) tan(thetaP/2) = 1; with opposite facing (M10) the signed product is -1. Expect this to be KNOWN (isosceles triangle, half angle).
+P8 (c, M11) Reichenbach rule tB = t1 + eps (t2 - t1). No lag => t2 = t1 => tB = t1 for EVERY eps: eps drops out, the now is eps-free. Expected KNOWN (infinite signal speed = Galilean absolute simultaneity). His construction does not pick eps = 1/2 as a time convention; it places the 0 (M) at the leg midpoint in space.
