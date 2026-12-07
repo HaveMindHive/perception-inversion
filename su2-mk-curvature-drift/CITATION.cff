@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A certified uniform drift for the SU(2) Migdal-Kadanoff recursion: an invariant cone, entry into the Dobrushin region, and the U(1) contrast"
+type: article
+authors:
+  - family-names: Rayn-McLean
+    given-names: Turaq
+version: "1.0"
+date-released: "2026-10-30"
+license: CC-BY-4.0
+keywords:
+  - Migdal-Kadanoff recursion
+  - SU(2) lattice gauge theory
+  - renormalization group
+  - computer-assisted proof
+  - interval arithmetic
+  - Dobrushin uniqueness
+  - strong coupling
+repository-code: "https://github.com/HaveMindHive/su2-mk-curvature-drift"
+doi: "10.5281/zenodo.23816440"
