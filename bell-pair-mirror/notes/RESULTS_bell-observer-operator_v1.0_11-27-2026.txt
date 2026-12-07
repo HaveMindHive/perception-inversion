@@ -1,0 +1,89 @@
+RESULTS: Bell / CHSH and the observer/operator geometry (11-27-2026)
+Files in this folder:
+  BellCHSH_v1.0_11-27-2026.lean                    Lean proofs (no sorry, no native_decide, no new axioms)
+  BellCHSH_axioms_v1.0_11-27-2026.txt              #print axioms output
+  PREREGISTRATION_bell-observer-operator_v1.0_11-27-2026.txt   written before any Part B number
+  bell_observer_operator_v1.0_11-27-2026.py        Part B computation (about 3 min)
+  bell_observer_operator_v1.0_11-27-2026_results.txt  raw output
+
+PART 0, PRIOR ART (searched 11-27-2026 with gh search repos / gh search code)
+- Lean's 1000+ theorems page lists "Bell's theorem" (Wikidata Q388525) as missing. Confirmed. That page
+  tracks Mathlib; outside Mathlib it is already done in several places:
+- Mathlib/Algebra/Star/CHSH.lean: CHSH_inequality_of_comm (<= 2 for commuting ±1 observables in an ordered
+  *-algebra) and tsirelson_inequality (<= 2 sqrt 2 for any CHSH tuple). Algebraic, no probability space.
+- QuAIR/Lean-QIT: QIT/Nonlocality/Bell.lean (finite behaviours p(a,b|x,y); local => CHSH <= 2; PR box = 4,
+  no-signalling, not local) and Tsirelson.lean (value_le_two_mul_sqrt_two for matrix observables).
+- zblore/csd-lean4: Empirical/QM/Crypto/E91.lean lhvCHSH_abs_le_two (measure-theoretic LHV, |S| <= 2);
+  Empirical/QM/Bell.lean (singlet correlation = -a.b, singlet at optimal angles, Tsirelson for singlet).
+- TR-RBM/causal-sets-lean: Tsirelson bound for strongly positive joint quantal measures.
+- vidick/MIPRE-formalization, facebookresearch/atlas-lean, LeanPool: further Tsirelson / CHSH-game files.
+- physlib PhyslibAlpha OntologicalModel.lean: preparation independence for ontological models.
+- NOT found anywhere: a Lean statement with measurement independence as an explicit hypothesis, or a
+  Lean proof that dropping it (alone) lets a local deterministic model reach the quantum correlation.
+  Searches "superdetermin", "MeasurementIndependence", "settingIndependence", "freedom of choice Bell"
+  in Lean code returned nothing relevant. That piece is new here.
+
+PART A, LEAN (all 7 #print axioms: [propext, Classical.choice, Quot.sound])
+Model: HVModel α β Λ with ρ : α → β → Measure Λ, A B : α → β → Λ → ℝ (nothing assumed inside).
+Assumptions as named Props: IsProb (P), PlusMinusOne (D), MeasOutcomes (Me), LocalA, LocalB, MeasIndep (MI).
+1. bell_chsh: (P) (D) (Me) (LA) (LB) (MI) → |E(a,b) + E(a,b') + E(a',b) - E(a',b')| ≤ 2,
+   E(a,b) = ∫ A a b λ · B a b λ dρ_{a,b}.
+2. settingModel c hc: for ANY table c : α → β → ℝ with |c a b| ≤ 1, λ = (s,t) ∈ Bool×Bool,
+   A = sgn s, B = sgn t (ignore both settings), ρ_{a,b}(s,t) = (1 + s t c(a,b))/4.
+   Proved: IsProb, PlusMinusOne, MeasOutcomes, LocalA, LocalB, and settingModel_corr: E(a,b) = c(a,b).
+   singletModel (c = -cos(a-b)): singletModel_corr, singletModel_chsh = -(2√2) at a=0, a'=π/2, b=π/4, b'=-π/4,
+   singletModel_not_MI: ¬ MeasIndep singletModel (by bell_chsh). This is the formal room Bell leaves.
+3. Quantum: qcorr θa θb = <ψ|σ(θa)⊗σ(θb)|ψ> for the singlet; qcorr_eq: = -cos(θa-θb); σ_sq: σ(θ)² = 1;
+   singletModel_eq_quantum: the local setting-dependent model equals quantum at every angle pair;
+   quantum_chsh = -(2√2); tsirelson: Mathlib's tsirelson_inequality restated (reused, not reproved).
+
+PART B, HIS MODEL (pre-registered readings; numbers from the results file)
+Mapping (fixed): two stations share one now (the diameter leg, V2); λ = direction of the now on the circle;
+setting = direction of the operator's swing; outcome = which of the two directions along the now the
+operator's 1 lss leg projects to; station B is the mirror (minus sign).
+  Reading                                   max|E+cos|   max|CHSH| (5° grid)  singlet?
+  R1  now independent of pair (MI)          0.210489     2.000000             no (Bell sawtooth)
+  R2  30° swing window (MI)                 2.000000     2.000000             no (marginals 1/3)
+  R3  now weighted by A's leg projection    0.000000     2.828427             YES, exact; marginals 0
+  R3s weighted by both legs' projections    0.197765     3.519207             no, exceeds Tsirelson
+  R3q weighted by projection squared        0.115415     3.273240             no, exceeds Tsirelson
+  R5  sphere version of R3 (V5)             0.000000     (E = -a·b exactly)   YES
+R3 in closed form: ∫ |cos(a-λ)| sgn cos(a-λ) sgn cos(b-λ) dλ / ∫ |cos(a-λ)| dλ = 4cos(a-b)/4 = cos(a-b).
+
+WHICH ASSUMPTION HIS GEOMETRY DROPS, AND WHY
+- Locality is KEPT in every reading: A's outcome uses only (a, λ); B's only (b, λ).
+- Measurement independence is DROPPED, and this follows from his rules: "all points are never in the now,
+  but they define the now as the axis that is the diameter leg" and "the observer and operator are
+  simultaneous". If the observer/operator pair defines the now, the now (the shared λ) cannot have a
+  distribution that ignores the setting. Bell's theorem stays true; his model sits in the room it leaves.
+- The readings where the now is NOT defined by the pair (R1, R2) give Bell's 2, not 2√2.
+
+GENERIC CHECK
+- Lean settingModel: ANY correlation table is reproduced by some local deterministic setting-dependent
+  model, so reproducing -cos is not special by itself.
+- Family density |cos(a-λ)|^p: p = 0, 0.5, 1, 1.5, 2, 3 give max|CHSH| 2.000, 2.485, 2.828, 3.082, 3.273, 3.536.
+  Only p = 1 gives -cos (and lands exactly on Tsirelson). 200 random positive densities: 0 reproduce -cos
+  (best max error 0.0741).
+- What is specific to his geometry: the rule "weight the now by the linear projection of the unit
+  (1 lss) leg on it". That one rule, with no parameter, gives the singlet exactly, uniform marginals
+  (no signalling), and stops exactly at 2√2 in 2D and 3D. The cosine of the answer is the cosine of the
+  projection carried through (∫ cos·sgn = 4 cos), not an extra coincidence.
+- What does not enter: the 30° swing, C = π, the hidden third. Any circle radius gives the same.
+- Setting-dependent models are NOT bounded by 2√2 in general (R3s, R3q exceed it). So "measurement
+  dependence" alone does not explain Tsirelson; R3 does because it reproduces the singlet exactly.
+- Prior art (from memory, NOT verified this session; check before citing): λ biased by |a·λ| on the sphere
+  reproducing the singlet appears in Degorre, Laplante, Roland, Phys. Rev. A 72, 062314 (2005); measurement-
+  dependence bounds in M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010). The R3 rule is likely the same
+  mathematics; the reading of it as "the pair defines the now" is his.
+
+QUESTIONS FOR HIM (his rules do not decide these)
+Q1. Does ONE pair define the shared now (R3: exact quantum), or do BOTH pairs define it at once (R3s:
+    3.52, beyond quantum)? "observer and operator are simultaneous" fits either.
+Q2. Is the now weighted by how much of the 1 lss leg lies along it (linear projection, R3), or by
+    something else (projection squared R3q, or the 30° swing window R2)?
+Q3. Is the second station the mirror of the first (outcome flips sign, used here) or a copy?
+Q4. Where does the hidden third observer/operator sit when there are two stations: is it the source of
+    the shared now, and does it carry anything that varies run to run?
+Q5. How does a now defined by the pair square with settings chosen late and far apart (the experiments
+    pick settings after the pair is emitted, by distant random number generators or starlight)? In R3
+    the now "knows" A's setting; is that because the now is not a moment that comes before the setting?

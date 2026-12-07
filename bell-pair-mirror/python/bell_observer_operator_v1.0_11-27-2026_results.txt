@@ -1,0 +1,14 @@
+R1  uniform now (MI), sign                   max|E+cos|=0.210489  max|marg|=0.000000  CHSH(std)=-2.000000  max|CHSH|(5deg)=2.000000  no
+R2  uniform now (MI), 30 deg window          max|E+cos|=2.000000  max|marg|=0.333333  CHSH(std)=-0.000000  max|CHSH|(5deg)=2.000000  no
+R3  now weighted |cos(a-l)|                  max|E+cos|=0.000000  max|marg|=0.000000  CHSH(std)=-2.828427  max|CHSH|(5deg)=2.828427  REPRODUCES singlet
+R3s now weighted |cos(a-l)||cos(b-l)|        max|E+cos|=0.197765  max|marg|=0.000000  CHSH(std)=-3.519207  max|CHSH|(5deg)=3.519207  no
+R3q now weighted cos^2(a-l)                  max|E+cos|=0.115415  max|marg|=0.000000  CHSH(std)=-3.273240  max|CHSH|(5deg)=3.273240  no
+R5  sphere, now weighted |a.l|             max|E+cos|=0.000000  max|marg|=0.000000  (E=-a.b on 5-deg grid)
+GENERIC family density |cos(a-l)|^p:
+  p=0                                        max|E+cos|=0.210489  max|marg|=0.000000  CHSH(std)=-2.000000  max|CHSH|(5deg)=2.000000  no
+  p=0.5                                      max|E+cos|=0.085929  max|marg|=0.000000  CHSH(std)=-2.484861  max|CHSH|(5deg)=2.484861  no
+  p=1                                        max|E+cos|=0.000000  max|marg|=0.000000  CHSH(std)=-2.828427  max|CHSH|(5deg)=2.828427  REPRODUCES singlet
+  p=1.5                                      max|E+cos|=0.064449  max|marg|=0.000000  CHSH(std)=-3.081707  max|CHSH|(5deg)=3.081707  no
+  p=2                                        max|E+cos|=0.115415  max|marg|=0.000000  CHSH(std)=-3.273240  max|CHSH|(5deg)=3.273240  no
+  p=3                                        max|E+cos|=0.192438  max|marg|=0.000000  CHSH(std)=-3.535534  max|CHSH|(5deg)=3.535534  no
+GENERIC 200 random positive densities w(a-l): 0 reproduce -cos within 1e-3; best max|E+cos| = 0.0741

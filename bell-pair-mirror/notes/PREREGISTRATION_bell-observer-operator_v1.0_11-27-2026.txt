@@ -1,0 +1,67 @@
+PREREGISTRATION: Bell / CHSH and the observer/operator geometry
+Written 11-27-2026 BEFORE any number in Part B was computed.
+
+SOURCE OF HIS RULES
+Authoritative: observation-now-discovery_v1.0_11-14-2026/ONL_HIS_CONSTRUCTION_VERBATIM_v1.0_11-15-2026.md
+  V1 "it is two observer/operators, 1 lss apart and we leave the observer point as a hinge and the operator
+     swings into the past and future, as it swings out to 30 degrees from the axis of the 'now'"
+  V2 "so all points are never in the now, but they define the now as the axis that is the diameter leg"
+  V3 "its like the observer and operator are simultaneous, and the fold is not just the diameter but on
+     another plane, making this a cone of perception"
+  V4 "the third position being a mirror of the both operator and observer, and its a hidden
+     operator/observer- the third position in my solipsism argument"
+  V5 "really sphere is better, the swinging really is more of a sphere than anything else if we project it
+     across all possibilites"
+  V6 (C = pi lss circle is "one"): "its not a 1lss sphere, its a pi lss=c sphere"
+Secondary (ONL_BRIEF_v3.0 "[stated]" lines; the verbatim file says such lines are paraphrase, so they are
+used only as hints): "it only has speed in two directions"; "It's a deterministic model."
+Also (prime-fold-theory/docs/CONSCIOUSNESS_SHARED_REALITY_SURVEY): "we work around by presuming at least a
+mathematical hidden witness and operator".
+No text of his on Bell, entanglement or nonlocality was found in the corpus search.
+
+MAPPING (what is fixed for every reading)
+- Two stations = two observer/operator pairs that share ONE now (one diameter leg). Shared hidden
+  variable lambda = the direction of the now axis (a point on the C = pi circle; 3D: on the sphere, V5).
+- Setting a (resp. b) = the direction the operator of station A (resp. B) swings from its hinge.
+- Outcome = which of the "two directions" along the now the operator lands on: +1 / -1
+  (projection of the 1 lss leg on the now axis is positive or negative). Deterministic given (setting, lambda).
+- Station B is the mirror across (V4 "mirror of the both"): B's outcome carries a minus sign.
+- Locality is kept in every reading: A's outcome uses only (a, lambda), B's only (b, lambda).
+- No parameter is fitted. The radius (C = pi, diameter 1) cancels in every reading (only directions enter).
+
+READINGS (each tested; written before computing)
+R1  "now is independent of the pair": lambda uniform on the circle. A = sgn cos(a - lambda),
+    B = -sgn cos(b - lambda). Measurement independent. Expected by Bell: |CHSH| <= 2.
+R2  "30 degree window": as R1 but outcome +1 iff the operator lies within 30 deg of the now axis or its
+    mirror (the swing range of V1), else -1. Measurement independent. Expected: |CHSH| <= 2.
+R3  "the pair defines the now" (V2, V3): the now axis is weighted by how much of station A's 1 lss leg
+    lies along it, i.e. density proportional to |cos(a - lambda)| (the leg's projection on the axis).
+    Outcomes as R1. Measurement DEPENDENT (on a). 2D circle.
+R3s "both pairs define the one shared now simultaneously": density proportional to
+    |cos(a - lambda)| * |cos(b - lambda)|. Measurement dependent on (a, b).
+R3q "projection squared": density proportional to cos^2(a - lambda). Measurement dependent.
+R5  sphere version of R3 (V5): lambda on the unit sphere, density proportional to |a . lambda|,
+    A = sgn(a . lambda), B = -sgn(b . lambda), settings unit vectors.
+R4  "hidden third as the source" (V4): not computed; his rules fix the hidden third's position from the
+    pair but do not say how it would carry a varying hidden variable. Written as a question for him.
+
+WHAT COUNTS
+- Reproduces the singlet: max |E(a,b) - (-cos(a - b))| over a 1-degree grid of a - b is below 1e-3
+  (numerical integration error), and uniform marginals (<A> = <B> = 0 within 1e-3).
+- Reaches 2 sqrt 2: |CHSH| at a = 0, a' = 90, b = 45, b' = -45 deg equals 2.828427 within 1e-3,
+  AND max over a 5-degree grid of all four angles is within 1e-3 of 2.828427 (does not exceed it).
+- Anything else (e.g. |CHSH| between 2 and 2.828 or above it) is reported as its number, not as a hit.
+
+GENERIC CHECK (pre-stated expectation)
+- The Lean theorem settingModel_corr already shows ANY correlation table with |c| <= 1 is reproduced by
+  some local deterministic setting-dependent model. So reproducing -cos is not, by itself, special.
+- Test inside the one-parameter family density proportional to |cos(a - lambda)|^p, p in {0, 0.5, 1, 1.5, 2, 3}:
+  if only p = 1 gives exactly -cos, then the specific content of R3 is "linear projection of a unit leg",
+  and the cosine of the answer is the same cosine as the projection (not an extra coincidence).
+- Also 200 random positive smooth densities w(a - lambda) (random low Fourier series, made positive):
+  report how many give -cos within the bar. Expected: none.
+- Report whether 30 degrees or C = pi enters the answer anywhere. Expected: they do not in R3.
+
+STOP RULE
+Where his words do not fix the mapping (weighting rule; role of the hidden third; whether the second
+station is a mirror (minus sign) or a copy), stop and ask him; do not pick the reading that matches.

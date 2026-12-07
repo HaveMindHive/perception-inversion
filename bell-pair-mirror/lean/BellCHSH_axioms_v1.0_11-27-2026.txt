@@ -1,0 +1,7 @@
+'BellObserverOperator.bell_chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.settingModel_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.singletModel_chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.singletModel_not_MI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.qcorr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.quantum_chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellObserverOperator.tsirelson' depends on axioms: [propext, Classical.choice, Quot.sound]
