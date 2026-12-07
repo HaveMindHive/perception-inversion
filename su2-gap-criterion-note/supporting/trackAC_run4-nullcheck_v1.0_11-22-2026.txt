@@ -1,0 +1,6 @@
+rho=0.0 d=65536 split-half K=0.128 (true 0.15)
+rho=0.0 d=331776 split-half K=0.146 (true 0.15)
+rho=0.0 d=1048576 split-half K=0.134 (true 0.15)
+rho=0.85 d=65536 split-half K=22.767 (true 0.15)
+rho=0.85 d=331776 split-half K=126.698 (true 0.15)
+rho=0.85 d=1048576 split-half K=394.187 (true 0.15)

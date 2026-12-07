@@ -1,0 +1,31 @@
+name = "YMGapTarget"
+defaultTargets = ["Challenge", "GapTarget", "JoinWindow", "LandauGap", "BoxDoubling", "BoxRecursion", "BoxRecursionSummable", "StrongCoupling"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "GapTarget"
+
+[[lean_lib]]
+name = "JoinWindow"
+
+[[lean_lib]]
+name = "LandauGap"
+
+[[lean_lib]]
+name = "BoxDoubling"
+
+[[lean_lib]]
+name = "BoxRecursion"
+
+[[lean_lib]]
+name = "BoxRecursionSummable"
+
+[[lean_lib]]
+name = "StrongCoupling"

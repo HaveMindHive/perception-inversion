@@ -1,0 +1,11 @@
+K = 10 nodes 2393103 time 22.6s
+N_6 = 4
+N_10 = 60
+sizes < 6 found: []
+K = 11 nodes 11868213 time 127.1s
+N_6 = 4
+N_10 = 60
+N_11 = 66
+sizes < 6 found: []
+
+[exited with code 0]
