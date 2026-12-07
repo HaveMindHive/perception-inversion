@@ -104,6 +104,19 @@ lake env lean bell/BellScaledPerception_v1.0_11-27-2026.lean
 
 Toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib `v4.36.0-rc2`. The scripts in `formalization/` run with Python 3 and use exact rational arithmetic where stated.
 
+## Physics under the theory
+
+Each folder was its own repository; its full history is kept here. The old repositories are archived and point here.
+
+| Folder | Content |
+|---|---|
+| [`shared-now/`](shared-now/) | A precise shared now from Turaq Rayn-McLean's observer/operator construction, computed exactly |
+| [`bell-pair-mirror/`](bell-pair-mirror/) | Bell's theorem with every assumption named, in Lean 4; the quantum singlet derived from an observer/operator pair mirror |
+| [`su2-gap-criterion-note/`](su2-gap-criterion-note/) | Measuring and mapping the 4D lattice SU(2) mass-gap criterion: box-doubling data, a weak-coupling audit, and routes that fail (Zenodo 10.5281/zenodo.24450219) |
+| [`su2-mk-curvature-drift/`](su2-mk-curvature-drift/) | Certified uniform drift for the 4D SU(2) Migdal-Kadanoff recursion: invariant cone, Dobrushin entry, U(1) contrast. Paper + interval-arithmetic certificates. |
+| [`vortex-removed-glueball/`](vortex-removed-glueball/) | Glueball channels on center-vortex-removed SU(2) lattice ensembles: data note, data and code |
+| [`openai-yang-mills-best-guess/`](openai-yang-mills-best-guess/) | My best guess as to how OpenAI's Yang-Mills existence proof works, from public sources only. Corrections welcome. |
+
 ## Web presentation
 
 https://havemindmedia.com/physics/perception-inversion.html, with the Lean proofs at https://havemindmedia.com/physics/perception-inversion-proofs.html.
