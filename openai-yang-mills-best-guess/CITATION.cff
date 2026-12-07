@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it."
+title: "My best guess as to what OpenAI did: a reconstruction of the method behind OpenAI's Yang-Mills existence proof"
+version: "1.3"
+date-released: "2026-10-31"
+authors:
+  - family-names: "Rayn-McLean"
+    given-names: "Turaq"
+license: CC-BY-4.0
+repository-code: "https://github.com/HaveMindHive/openai-yang-mills-best-guess"
+keywords: [Yang-Mills, constructive quantum field theory, Balaban, renormalization group, mass gap, OpenAI]
+doi: "10.5281/zenodo.23827755"
