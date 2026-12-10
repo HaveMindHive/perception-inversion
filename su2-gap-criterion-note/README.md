@@ -7,7 +7,7 @@ A short technical note on the four-dimensional box-doubling criterion for the la
 What the note adds: pre-registered Monte Carlo measurements of the box-doubling number on SU(2) boxes 2^4 to 16^4; an audit of the explicit constants in the Alpöge-Sussman Lean construction; a map of candidate mechanisms for the open neutral-sector step, each ruled out or downgraded for a stated reason; an explicit strong-coupling anchor; a sharper center-twist bound; an independent Lean check.
 
 - `YM_lattice-SU2-gap-criterion-note_v1.3_11-22-2026.pdf` / `.md`: the note.
-- `addendum-viv-glueball-pairs_v1.0_12-09-2026/` (12-09-2026): the two sides of the glueball parity mirror are not equal. Pre-registered, passed on three independent SU(3) spectra. All rights reserved; not under the CC BY license below.
+- `addendum-viv-glueball-pairs_v1.0_12-09-2026/` (12-09-2026): the two sides of the glueball parity mirror are not equal. Pre-registered, passed on three held-out SU(3) spectra. All rights reserved; not under the CC BY license below.
 - `supporting/`: Lean source, proofs, scripts, data and pre-registrations (see `supporting/README.md`).
 
 Corrections are welcome (open an issue).

@@ -6,7 +6,7 @@ Addendum to the SU(2) gap-criterion note (Zenodo 10.5281/zenodo.24450219). v1.0,
 © 2026 HAVE MIND MEDIA LLC. All rights reserved. This addendum is not covered by the CC BY 4.0 license of the rest of this repository. It may not be used to train machine-learning systems.
 
 ## The result in one paragraph
-Read each glueball together with its parity partner as one object (the author's **ViV**: a pair that reads asymmetric but is one thing under the mirror; its hinge is H = sqrt(M+ M-)). Then read the charge-conjugation sectors C=+ and C=- as the two sides of that object. The sides do not behave the same. On the C=+ side the P+ state is always the lighter. On the C=- side the order holds at spin 1 and turns around at spin 2, and at spin 2 the pair squeezes almost level. These predictions were written down and committed before the test data were opened, then passed on three independent SU(3) continuum spectra with no failures.
+Read each glueball together with its parity partner as one object (the author's **ViV**: a pair that reads asymmetric but is one thing under the mirror; its hinge is H = sqrt(M+ M-)). Then read the charge-conjugation sectors C=+ and C=- as the two sides of that object. The sides do not behave the same. On the C=+ side the P+ state is always the lighter. On the C=- side the order holds at spin 1 and turns around at spin 2, and at spin 2 the pair squeezes almost level. These predictions were written down and committed before the test data were opened, then passed on three SU(3) continuum spectra not used in the fit (two of them share authors), with no failures.
 
 ## The mirror law used as the yardstick
 From the earlier work on the glueball spectrum (fit on Athenodorou-Teper 2021 SU(2) to SU(infinity) and Bennett et al. 2020 Sp(2N), C=+ pairs of spin 0 and 2 only):
@@ -51,7 +51,7 @@ The parity mirror carries a second mirror inside it. C=+ and C=- are the two sid
 - All three test spectra are SU(3). The pattern across SU(N) and Sp(2N) rests on the fit-set tables alone.
 - That 2-- lies below 2+- is visible in the published spectra. The content here is the paired reading, the clean split by spin, and the size of the squeeze.
 - The order checks are yes or no. V4 and V5 are the quantitative tests. Meyer's spin-1 value, 0.91, sits at the 0.90 line.
-- Morningstar-Peardon and Chen et al. are different groups using similar anisotropic-lattice methods.
+- Morningstar and Peardon are co-authors of Chen et al. 2006; those two spectra are separate simulations but share people and method. Meyer 2005 is independent of both.
 - The pre-registration timestamp is from the author's private working repository and cannot be checked from this one.
 
 ## Seen but not predicted (to be fixed in advance next time)
