@@ -1,0 +1,37 @@
+
+MP1999 SU(3)  (m0 = 4.21)
+  J0+  dM/law  0.93  n   4.42  gap/sigma  16.3  V1 P+ lighter    PASS
+  J1-  dM/law  1.28  n   6.65  gap/sigma  46.4  V2 P+ lighter    PASS
+  J1-  dM/law  1.28  n   6.65  gap/sigma  46.4  V5 dM>=0.9law    PASS
+  J2+  dM/law  0.84  n   7.35  gap/sigma  47.1  V1 P+ lighter    PASS
+  J2-  dM/law  0.31  n  38.10  gap/sigma   6.3  V3 P- lighter    PASS
+  J2-  dM/law  0.31  n  38.10  gap/sigma   6.3  V4 dM<0.9law     PASS
+  J3-  dM/law  0.82  n  12.85  gap/sigma   6.5  (no prediction)  -
+
+Chen2006 SU(3) E/A  (m0 = 4.16)
+  J0+  dM/law  0.93  n   4.43  gap/sigma  16.7  V1 P+ lighter    PASS
+  J1-  dM/law  1.16  n   7.49  gap/sigma  36.6  V2 P+ lighter    PASS
+  J1-  dM/law  1.16  n   7.49  gap/sigma  36.6  V5 dM>=0.9law    PASS
+  J2+  dM/law  0.84  n   7.44  gap/sigma  19.4  V1 P+ lighter    PASS
+  J2-  dM/law  0.38  n  32.33  gap/sigma   8.0  V3 P- lighter    PASS
+  J2-  dM/law  0.38  n  32.33  gap/sigma   8.0  V4 dM<0.9law     PASS
+  J3-  dM/law  0.87  n  12.62  gap/sigma  29.0  (no prediction)  -
+
+Chen2006 SU(3) T2  (m0 = 4.16)
+  J0+  dM/law  0.93  n   4.43  gap/sigma  16.7  V1 P+ lighter    PASS
+  J1-  dM/law  1.16  n   7.49  gap/sigma  36.6  V2 P+ lighter    PASS
+  J1-  dM/law  1.16  n   7.49  gap/sigma  36.6  V5 dM>=0.9law    PASS
+  J2+  dM/law  0.76  n   8.19  gap/sigma  12.9  V1 P+ lighter    PASS
+  J2-  dM/law  0.30  n  40.62  gap/sigma   4.6  V3 P- lighter    PASS
+  J2-  dM/law  0.30  n  40.62  gap/sigma   4.6  V4 dM<0.9law     PASS
+
+Meyer2005 SU(3)  (m0 = 1.475)
+  J0+  dM/law  0.97  n   4.25  gap/sigma  11.6  V1 P+ lighter    PASS
+  J0+* dM/law  1.00  n   9.43  gap/sigma   3.7  V1 P+ lighter    PASS
+  J1-  dM/law  0.91  n   9.84  gap/sigma   1.7  V2 P+ lighter    PASS
+  J1-  dM/law  0.91  n   9.84  gap/sigma   1.7  V5 dM>=0.9law    PASS
+  J2+  dM/law  0.91  n   7.29  gap/sigma  10.8  V1 P+ lighter    PASS
+  J2+* dM/law  0.99  n  10.08  gap/sigma   3.5  V1 P+ lighter    PASS
+  J3-  dM/law  1.90  n   6.63  gap/sigma   3.9  (no prediction)  -
+
+FAILS: 0
